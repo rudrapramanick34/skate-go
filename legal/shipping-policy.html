@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Shipping Policy | Skate Go</title>
   <meta name="description" content="Skate Go Shipping Policy details free shipping thresholds above ₹500 across India, dispatch networks, and tracking details.">
+  <meta name="theme-color" content="#1B0B0C">
+  <meta property="og:site_name" content="Skate Go">
+  <meta property="og:title" content="Shipping Policy | Skate Go">
+  <meta property="og:description" content="Skate Go Shipping Policy details free shipping thresholds above ₹500 across India, dispatch networks, and tracking details.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.skatego.in/assets/videos/ride-poster.jpg">
+  <link rel="canonical" href="https://www.skatego.in/legal/shipping-policy.html">
+  <link rel="icon" href="../assets/images/wheels/lit-red.webp" type="image/webp">
 
-  <!-- Immediate Non-Blocking Global Theme Initialization (FOUT Prevention) -->
+  <!-- Apply the saved theme before first paint -->
   <script>
-    (function() {
-      const savedTheme = localStorage.getItem('skate_go_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('skate_go_theme') || 'light'; } catch (e) {}
   </script>
 
-  <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/header-footer.css">
-  <link rel="stylesheet" href="../assets/css/pages/legal.css">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/store/core.css">
+  <link rel="stylesheet" href="../assets/css/store/pages.css">
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -31,176 +35,44 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND6RK2Z8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <script src="../assets/js/shell.js" data-page="legal" data-base="../"></script>
 
-  <!-- SITE HEADER -->
-  <header class="site-header">
-    <div class="header-inner container">
-      <a href="../index.html" class="brand-logo" aria-label="Skate Go Home">
-        <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav class="nav-desktop">
-        <a href="../index.html" class="nav-link">Home</a>
-        <a href="../shop.html" class="nav-link">Catalog</a>
-        <a href="../search.html" class="nav-link">Search Gear</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Support</a>
-      </nav>
-
-      <!-- Action Icons -->
-      <div class="header-actions">
-        <button class="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
-        <a href="../search.html" class="cart-icon-btn" aria-label="Search Catalog">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </a>
-
-        <button class="cart-icon-btn" id="cart-toggle-btn" data-action="open-cart" aria-label="View Gear Bag">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="cart-count-badge" id="cart-count">0</span>
-        </button>
-
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- MOBILE NAVIGATION DRAWER -->
-  <div id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true">
-    <div class="mobile-nav-header">
-      <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-      <button id="mobile-nav-close" class="close-btn" aria-label="Close Menu">&times;</button>
-    </div>
-    <nav class="mobile-nav-links">
-      <a href="../index.html" class="mobile-nav-link">Home</a>
-      <a href="../shop.html" class="mobile-nav-link">Catalog</a>
-      <a href="../search.html" class="mobile-nav-link">Search Gear</a>
-      <a href="about.html" class="mobile-nav-link">About Us</a>
-      <a href="contact.html" class="mobile-nav-link">Technical Support</a>
-      <a href="shipping-policy.html" class="mobile-nav-link active">Shipping Policy</a>
-    </nav>
-  </div>
-  <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
-
-  <!-- MAIN CONTENT -->
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section">
-      <div class="container">
-        <span class="hero-subtitle">Logistics & Fulfilment</span>
-        <h1 class="hero-title">SHIPPING POLICY</h1>
-        <p class="hero-description">
-          Fast, nationwide courier dispatches for precision inline gear across India.
-        </p>
-      </div>
-    </section>
-
-    <!-- POLICY CONTENT -->
-    <section class="home-section container">
-      <div class="info-card mb-2" style="padding: 2rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; color: var(--color-primary);">1. Coverage & Network</h2>
-        <p style="line-height: 1.7; color: var(--color-text-secondary);">
+  <main class="wrap doc">
+    <div class="page-h"><p class="kick">Logistics &amp; Fulfilment</p><h1>Shipping Policy</h1><p>Fast, nationwide courier dispatches for precision inline gear across India.</p></div>
+      <section class="panel">
+        <h2>1. Coverage & Network</h2>
+        <p>
           Skate Go ships high-performance inline skating hardware strictly within <strong>India</strong>. All order parcels are dispatched through our integrated express courier network (Shiprocket logistics execution blueprint) to safeguard sensitive hardware.
         </p>
-      </div>
-
-      <div class="info-card mb-2" style="padding: 2rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; color: var(--color-primary);">2. Rates & Free Shipping Threshold</h2>
-        <div style="background: rgba(183, 44, 44, 0.1); border: 1px solid rgba(183, 44, 44, 0.25); padding: 1rem; border-radius: 6px; margin-bottom: 1rem; color: var(--color-text-main);">
+      </section>
+      <section class="panel">
+        <h2>2. Rates & Free Shipping Threshold</h2>
+        <div class="callout">
           <strong>FREE DELIVERY:</strong> All domestic India orders above <strong>₹500</strong> qualify for Free Express Shipping.
         </div>
-        <p style="line-height: 1.7; color: var(--color-text-secondary);">
+        <p>
           For orders below ₹500, a minimal standard flat delivery fee is calculated at checkout.
         </p>
-      </div>
-
-      <div class="info-card mb-2" style="padding: 2rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; color: var(--color-primary);">3. Dispatch & Transit Timelines</h2>
-        <ol class="legal-ordered-list">
+      </section>
+      <section class="panel">
+        <h2>3. Dispatch & Transit Timelines</h2>
+        <ol>
           <li><strong>Processing Time:</strong> Verified UPI orders are packed and dispatched within 24 business hours.</li>
           <li><strong>Transit Time:</strong> Parcels arrive within <strong>7 to 10 Business Days</strong> depending on target PIN code courier accessibility.</li>
         </ol>
-      </div>
-
-      <div class="info-card mb-2" style="padding: 2rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; color: var(--color-primary);">4. Tracking Updates</h2>
-        <p style="line-height: 1.7; color: var(--color-text-secondary);">
+      </section>
+      <section class="panel">
+        <h2>4. Tracking Updates</h2>
+        <p>
           Once your package is handed over to the courier service, an active AWB tracking code and direct courier URL are sent directly to your registered WhatsApp mobile number.
         </p>
-      </div>
-    </section>
+      </section>
+    <nav class="doc-nav" aria-label="Other policies"><a class="chip" href="refund-policy.html">Refund and return</a><a class="chip" href="privacy-policy.html">Privacy</a><a class="chip" href="terms.html">Terms</a></nav>
   </main>
 
-  <!-- SITE FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-grid">
-        
-        <div class="footer-brand-col">
-          <a href="../index.html" class="brand-logo mb-1">
-            <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-          </a>
-          <p class="footer-tagline">India's premier exclusive inline skating accessories retailer. Engineered for precision, speed, and maximum durability.</p>
-          <div class="footer-badge">INLINE ACCESSORIES ONLY</div>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-title">GUIDES</h4>
-          <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="contact.html">Support</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-title">POLICIES</h4>
-          <ul class="footer-links">
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="refund-policy.html">Refund & Return Policy</a></li>
-            <li><a href="shipping-policy.html">Shipping Policy</a></li>
-            <li><a href="terms.html">Terms & Conditions</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2025 Skate Go. High Performance Inline Accessories. Domestic India Shipping Only.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- JS Dependencies -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/js/supabase.js"></script>
-  <script src="../assets/js/cart-store.js"></script>
-  <script src="../assets/js/cart-drawer.js"></script>
+  <script>SG.foot()</script>
+  <script defer src="../assets/js/cart-store.js"></script>
+  <script defer src="../assets/js/ui.js"></script>
+  <script defer src="../assets/js/cart-drawer.js"></script>
 </body>
 </html>

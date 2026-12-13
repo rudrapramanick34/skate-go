@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "images": {
+    "sizes": [160, 320, 480, 640, 960, 1280],
+    "qualities": [75],
+    "formats": ["image/avif", "image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "rizwkhclzqwdubvoaint.supabase.co",
+        "pathname": "/storage/v1/object/public/**"
+      }
+    ]
+  },
+  "headers": [
+    {
+      "source": "/assets/(fonts|videos|images)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    }
+  ]
+}

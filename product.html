@@ -1,22 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Product Details | Skate Go V2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Product | Skate Go India</title>
+  <meta name="description" content="Inline skating gear from Skate Go India.">
+  <meta name="theme-color" content="#1B0B0C">
+  <meta property="og:site_name" content="Skate Go">
+  <meta property="og:title" content="Product | Skate Go India">
+  <meta property="og:description" content="Inline skating gear from Skate Go India.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.skatego.in/assets/videos/ride-poster.jpg">
+  <link rel="icon" href="assets/images/wheels/lit-red.webp" type="image/webp">
 
-  <!-- Non-blocking Theme Flash Prevention -->
+  <!-- Apply the saved theme before first paint -->
   <script>
-    (function() {
-      const savedTheme = localStorage.getItem('skate_go_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('skate_go_theme') || 'light'; } catch (e) {}
   </script>
 
-  <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/pages/product.css">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://rizwkhclzqwdubvoaint.supabase.co" crossorigin>
+  <link rel="stylesheet" href="assets/css/store/core.css">
+  <link rel="stylesheet" href="assets/css/store/pages.css">
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -29,129 +35,19 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND6RK2Z8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <script src="assets/js/shell.js" data-page="product" data-base=""></script>
 
-  <!-- GLOBAL PAGE LOADER -->
-  <div id="global-page-loader" class="global-page-loader">
-    <div class="loader-logo-wrap">
-      <span>SKATE</span><span class="logo-accent">GO</span>
-    </div>
-    <div class="loader-spinner"></div>
-  </div>
-
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="header-inner container">
-      <a href="index.html" class="brand-logo" aria-label="Skate Go Home">
-        <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-      </a>
-
-      <nav class="nav-desktop">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="shop.html" class="nav-link active">Catalog</a>
-        <a href="search.html" class="nav-link">Search</a>
-        <a href="legal/about.html" class="nav-link">About</a>
-        <a href="legal/contact.html" class="nav-link">Support</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
-        <button class="cart-icon-btn" data-action="open-cart" aria-label="View Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="cart-count-badge" id="cart-count">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN PDP CONTAINER -->
-  <main class="pdp-container container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html">Home</a>
-      <span class="breadcrumb-separator">/</span>
-      <a href="shop.html">Catalog</a>
-      <span class="breadcrumb-separator">/</span>
-      <span id="pdp-crumb-title" class="breadcrumb-current">Product</span>
-    </nav>
-
-    <!-- Main PDP Content (Injected by product.js) -->
-    <div id="pdp-main-content">
-      <div style="text-align: center; padding: 4rem 1rem;">
-        <div class="loader-spinner" style="margin: 0 auto 1rem;"></div>
-        <p>Loading High Performance Gear Specifications...</p>
-      </div>
-    </div>
-
-    <!-- Mandatory Return & Unboxing Video Policy Notice -->
-    <section style="margin-top: 3rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 1.75rem;">
-      <h2 style="font-size: 1.15rem; font-weight: 900; margin-bottom: 1rem; color: var(--color-primary);">MANDATORY RETURN & UNBOXING POLICY</h2>
-      <div style="font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.6; display: flex; flex-direction: column; gap: 0.75rem;">
-        <p><strong>📹 Mandatory Unboxing Video:</strong> A single, continuous, unedited unboxing video clearly displaying the sealed outer package and courier label is required for all damaged/defective claims.</p>
-        <p><strong>📦 Return Eligibility:</strong> Returns are accepted strictly for verified factory defects or incorrect items within 5 days of delivery. For size exchanges, the customer bears applicable forward/reverse shipping costs.</p>
-      </div>
-    </section>
-
-    <!-- Related Products -->
-    <section style="margin-top: 3.5rem;">
-      <h2 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 1.25rem;">RELATED INLINE HARDWARE</h2>
-      <div id="related-products-grid" class="product-grid"></div>
-    </section>
+  <main class="wrap">
+    <div id="pdp-main-content"></div>
+    <section class="sec" id="related"><div class="sec-h"><h2>You may also need</h2></div><div class="grid" id="related-products-grid"></div></section>
   </main>
 
-  <div id="pdp-toast" class="pdp-toast" aria-live="polite"></div>
-
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-      <span>Home</span>
-    </a>
-    <a href="shop.html" class="bottom-nav-item active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-      <span>Categories</span>
-    </a>
-    <a href="search.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <span>Search</span>
-    </a>
-    <a href="cart.html" class="bottom-nav-item" data-action="open-cart">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-      <span class="bottom-nav-badge" id="bottom-nav-cart-badge" style="display:none;">0</span>
-      <span>Cart</span>
-    </a>
-    <a href="admin/index.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-      <span>Account</span>
-    </a>
-  </nav>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-bottom">
-      <p>&copy; 2025 Skate Go. High Performance Inline Accessories. India Domestic Shipping Only.</p>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/supabase.js"></script>
-  <script src="assets/js/cart-store.js"></script>
-  <script src="assets/js/cart-drawer.js"></script>
-  <script src="assets/js/product.js"></script>
+  <script>SG.foot()</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/js/supabase.js"></script>
+  <script defer src="assets/js/cart-store.js"></script>
+  <script defer src="assets/js/ui.js"></script>
+  <script defer src="assets/js/cart-drawer.js"></script>
+  <script defer src="assets/js/product.js"></script>
 </body>
 </html>

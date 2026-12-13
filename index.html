@@ -1,124 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Skate Go V2 | Precision Inline Skating Hardware India</title>
-  <meta name="description" content="India's premier high-performance inline skating store. High rebound wheels, ceramic bearings, and precision chassis.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skate Go | Inline Skate Wheels, Bearings &amp; Accessories in India</title>
+  <meta name="description" content="LED light-up inline skate wheels, ABEC 9 bearings, aluminium frames and slalom cones. Free shipping in India above ₹500. Order on WhatsApp, pay by UPI.">
+  <meta name="theme-color" content="#1B0B0C">
+  <meta property="og:site_name" content="Skate Go">
+  <meta property="og:title" content="Skate Go | Inline Skate Wheels, Bearings &amp; Accessories in India">
+  <meta property="og:description" content="LED light-up inline skate wheels, ABEC 9 bearings, aluminium frames and slalom cones. Free shipping in India above ₹500. Order on WhatsApp, pay by UPI.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.skatego.in/assets/videos/ride-poster.jpg">
+  <link rel="canonical" href="https://www.skatego.in/">
+  <link rel="icon" href="assets/images/wheels/lit-red.webp" type="image/webp">
 
-  <!-- Immediate Non-Blocking Global Theme Initialization (FOUT Prevention) -->
+  <!-- Apply the saved theme before first paint -->
   <script>
-    (function() {
-      const savedTheme = localStorage.getItem('skate_go_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('skate_go_theme') || 'light'; } catch (e) {}
   </script>
 
-  <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <style>
-    /* V2 Homepage Custom Sections */
-    .hero-section-v2 {
-      padding: 3rem 0 2.5rem;
-      text-align: center;
-      position: relative;
-    }
-    .hero-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      padding: 0.35rem 1rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--color-primary);
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-    .hero-title-v2 {
-      font-size: 2.25rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-    @media (min-width: 768px) {
-      .hero-title-v2 { font-size: 3.5rem; }
-    }
-
-    /* Product Visual Showcase Video Container */
-    .hero-visual-showcase {
-      width: 100%;
-      max-width: 900px;
-      margin: 2rem auto 2.25rem;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      background: var(--color-surface-secondary);
-      aspect-ratio: 16 / 9;
-      position: relative;
-    }
-    .hero-visual-showcase video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-visual-showcase img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .category-pills-scroll {
-      display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      padding: 0.5rem 0 1.5rem;
-      scrollbar-width: none;
-    }
-    .category-pills-scroll::-webkit-scrollbar { display: none; }
-    .category-pill-item {
-      flex: 0 0 110px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-    }
-    .category-pill-img-wrap {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: var(--glass-bg);
-      border: 2px solid var(--glass-border);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform var(--transition-fast), border-color var(--transition-fast);
-    }
-    .category-pill-item:hover .category-pill-img-wrap {
-      transform: scale(1.08);
-      border-color: var(--color-primary);
-    }
-    .category-pill-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .category-pill-name {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--color-text-main);
-      text-align: center;
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://rizwkhclzqwdubvoaint.supabase.co" crossorigin>
+  <link rel="stylesheet" href="assets/css/store/core.css">
+  <link rel="stylesheet" href="assets/css/store/pages.css">
+  <link rel="preload" href="assets/images/wheels/lit-multi.webp" as="image">
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -131,226 +37,107 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND6RK2Z8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <script src="assets/js/shell.js" data-page="home" data-base=""></script>
 
-  <!-- GLOBAL PAGE LOADER -->
-  <div id="global-page-loader" class="global-page-loader">
-    <div class="loader-logo-wrap">
-      <span>SKATE</span><span class="logo-accent">GO</span>
-    </div>
-    <div class="loader-spinner"></div>
-  </div>
-
-  <!-- SITE HEADER -->
-  <header class="site-header">
-    <div class="header-inner container">
-      <a href="index.html" class="brand-logo" aria-label="Skate Go Home">
-        <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-      </a>
-
-      <nav class="nav-desktop">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="shop.html" class="nav-link">Category</a>
-        <a href="search.html" class="nav-link">Search</a>
-        <a href="legal/about.html" class="nav-link">About</a>
-        <a href="legal/contact.html" class="nav-link">Support</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
-        <a href="search.html" class="cart-icon-btn" aria-label="Search Gear">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </a>
-
-        <button class="cart-icon-btn" data-action="open-cart" aria-label="View Gear Bag">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="cart-count-badge" id="cart-count">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN HOMEPAGE CONTENT -->
   <main>
-
-      <!-- Integrated Product Showcase Video -->
-      <div class="hero-visual-showcase">
-        <video autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=1200&auto=format&fit=crop">
-          <source src="assets/videos/skate-go-hero.mp4" type="video/mp4">
-          <img src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=1200&auto=format&fit=crop" alt="Skate Go Inline Skating Accessories Showcase">
-        </video>
-      </div>
-
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="shop.html" class="btn btn-primary btn-lg">SHOP NOW</a>
-        <a href="search.html" class="btn btn-outline btn-lg">EXPLORE GEAR</a>
-      </div>
-
-      <!-- Trust Bar -->
-      <div class="trust-badges-bar">
-        <div class="trust-badge-card">
-          <div class="trust-badge-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-          </div>
-          <div>
-            <div class="trust-badge-title">FREE SHIPPING</div>
-            <div class="trust-badge-desc">On orders above ₹1000</div>
-          </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="copy">
+          <h1 id="hero-title"><span>Light</span> <span>up</span> <span>every</span> <span>ride</span></h1>
+          <p class="lead">LED wheels that glow as you skate. No batteries, just motion.</p>
         </div>
-        <div class="trust-badge-card">
-          <div class="trust-badge-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <div class="spin">
+          <div class="wheel" id="wheel" role="button" tabindex="0" aria-label="LED wheel. Spin it to light it up.">
+            <div class="w-disc">
+              <img class="w-off" src="assets/images/wheels/off-red.webp" alt="" width="640" height="640" draggable="false" fetchpriority="high">
+              <img class="w-lit" src="assets/images/wheels/lit-multi.webp" alt="" width="640" height="640" draggable="false" fetchpriority="high">
+            </div>
           </div>
-          <div>
-            <div class="trust-badge-title">100% GENUINE</div>
-            <div class="trust-badge-desc">Quality verified hardware</div>
-          </div>
+          <p class="wheel-hint" id="wheel-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H9M4 9l4.500-4.500M4 9l4.500 4.500"/></svg>Flick the wheel to light it up</p>
+          <fieldset class="leds"><legend class="sr">Light colour</legend><label><input type="radio" name="led" value="Multi-Colour" checked aria-label="Multi-Colour"><i style="--sw:conic-gradient(#E0262B,#F6C915,#1FA64A,#1F6FE5,#F0409B,#E0262B)"></i></label><label><input type="radio" name="led" value="Red" aria-label="Red"><i style="--sw:#F0252B"></i></label><label><input type="radio" name="led" value="Blue" aria-label="Blue"><i style="--sw:#1583FF"></i></label><label><input type="radio" name="led" value="Green" aria-label="Green"><i style="--sw:#22C550"></i></label><label><input type="radio" name="led" value="Pink" aria-label="Pink"><i style="--sw:#EE3BE0"></i></label></fieldset>
         </div>
-        <div class="trust-badge-card">
-          <div class="trust-badge-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        <div class="act">
+          <div class="hero-cta">
+            <a class="btn btn-red" href="shop.html">Shop now<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" id="hero-led" href="shop.html?category=inline-wheels">See LED wheels</a>
           </div>
-          <div>
-            <div class="trust-badge-title">EASY RETURNS</div>
-            <div class="trust-badge-desc">With Unboxing video</div>
-          </div>
-        </div>
-        <div class="trust-badge-card">
-          <div class="trust-badge-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          </div>
-          <div>
-            <div class="trust-badge-title">EXPERT SUPPORT</div>
-            <div class="trust-badge-desc">Direct on WhatsApp</div>
-          </div>
+          <p id="hero-price"></p>
         </div>
       </div>
     </section>
-    
-    <!-- 3. Trending Products -->
-    <section class="container" style="margin-bottom: 3.5rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 900;">TRENDING PRODUCTS</h2>
-        <a href="shop.html" style="font-size: 0.85rem; font-weight: 800; color: var(--color-primary);">View All &rarr;</a>
-      </div>
-      <div class="product-grid" id="homeTrendingGrid">
-        <!-- Hydrated dynamically by home.js -->
-      </div>
-    </section>
 
-    <!-- 4. Featured Accessories -->
-    <section class="container" style="margin-bottom: 3.5rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 900;">FEATURED HARDWARE</h2>
-        <a href="shop.html" style="font-size: 0.85rem; font-weight: 800; color: var(--color-primary);">Explore All &rarr;</a>
-      </div>
-      <div class="product-grid" id="homeFeaturedGrid">
-        <!-- Hydrated dynamically by home.js -->
-      </div>
-    </section>
+    <div class="lift">
+      <div class="wrap">
+        <ul class="perks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 6H14v10.500H2.500zM14 9.500h4l3.500 3.500v3.500H14"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17.500" cy="17.500" r="1.800"/></svg><div><b>Free shipping</b><span>On orders above ₹500</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H9M4 9l4.500-4.500M4 9l4.500 4.500"/></svg><div><b>Easy returns</b><span>5 days, with unboxing video</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 5 6v5.500c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg><div><b>100% genuine</b><span>Quality verified hardware</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.4-4.6a8.4 8.4 0 1 1 15.6-4.2z"/></svg><div><b>Expert support</b><span>Direct on WhatsApp</span></div></li></ul>
 
-    <!-- 5. WhatsApp Technical Assistance Card -->
-    <section class="container" style="margin-bottom: 4rem;">
-      <div class="trust-badge-card" style="padding: 2rem; justify-content: space-between; flex-wrap: wrap; border-color: var(--color-primary);">
-        <div style="max-width: 580px;">
-          <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 0.4rem;">NEED TECHNICAL FITMENT ASSISTANCE?</h2>
-          <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Unsure about wheel durometers, bearing tolerances, or frame mounting pitch? Speak directly with our specialists.</p>
+        <section class="sec" data-reveal>
+          <div class="sec-h"><h2>Shop by category</h2><a class="link" href="shop.html">View all<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="cats" id="home-categories"></div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-h"><h2>Trending products</h2><a class="link" href="shop.html">View all<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="grid" id="homeTrendingGrid"></div>
+        </section>
+      </div>
+
+      <section class="setup" id="setup" data-size="80" aria-labelledby="setup-title">
+        <div class="wrap">
+          <div>
+            <h2 class="h2" id="setup-title">How many do you need?</h2>
+            <p class="muted">Pick your skate setup. Each wheel takes two bearings, and we count both skates.</p>
+            <fieldset class="seg"><legend class="sr">Skate setup</legend>
+              <label><input type="radio" name="setup" value="80" checked><span>4 × 80mm</span></label>
+              <label><input type="radio" name="setup" value="110"><span>3 × 110mm</span></label>
+            </fieldset>
+            <svg class="rig" viewBox="0 0 400 146" aria-hidden="true"><path class="floor" d="M0 141.500h400"/><path class="rail" d="M50 26q-8 0-8 8l10 62q2 9 11 9h274q9 0 11-9l10-62q0-8-8-8z" opacity=".55"/><g class="w1"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><g class="w2"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><g class="w3"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><g class="w4"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><path class="rail" d="M78 14h244q10 0 12 8l4 18H62l4-18q2-8 12-8z"/></svg>
+            <div class="kit-n" aria-live="polite"><div><b id="kit-wheels">8</b><span>wheels</span></div><div><b id="kit-bearings">16</b><span>bearings</span></div></div>
+          </div>
+          <div class="grid" id="kit-grid"></div>
         </div>
-        <a href="https://wa.me/917477804133?text=Hi%20Skate%20Go,%20I%20need%20technical%20assistance." target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="background:#25D366; color:#000; border:none;">
-          CHAT ON WHATSAPP
-        </a>
-      </div>
-    </section>
+      </section>
 
+      <div class="wrap">
+        <section class="sec">
+          <div class="sec-h"><h2>More gear</h2><a class="link" href="shop.html">View all<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="grid" id="homeFeaturedGrid"></div>
+        </section>
+      </div>
+
+      <section class="ride" aria-labelledby="ride-title">
+        <video id="ride-video" data-src="assets/videos/ride.mp4" poster="assets/videos/ride-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div class="wrap">
+          <h2 id="ride-title">Inline skating is all we do</h2>
+          <p>Every single item in our store is picked for inline speed, marathon rolling and urban freestyle setups.</p>
+          <a class="btn btn-ghost" href="legal/about.html">About Skate Go<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="sec" data-reveal>
+          <h2 class="h2">How ordering works</h2>
+          <ol class="steps" style="margin-top:20px">
+            <li><span class="ic-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.2l2.5 11.2h10.4L20 7.5H5.6"/><circle cx="8.6" cy="19.3" r="1.5"/><circle cx="16.4" cy="19.3" r="1.5"/></svg></span><div><b>Fill your cart</b><span>Add your gear and enter your delivery address. No account needed.</span></div></li>
+            <li><span class="ic-b"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.599 5.391l-.999 3.648zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></span><div><b>Confirm on WhatsApp</b><span>Your order is saved and WhatsApp opens with all the details.</span></div></li>
+            <li><span class="ic-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2.500v2.500M20 14v6h-3M14 20v-.5"/></svg></span><div><b>Pay by UPI</b><span>We send the official QR code. Cash on delivery needs a 60% advance.</span></div></li>
+            <li><span class="ic-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 8 4v9l-8 4-8-4v-9zM4 7.500l8 4 8-4M12 11.500v9"/></svg></span><div><b>Get it at home</b><span>Packed within 24 business hours, delivered in 7 to 10 business days.</span></div></li>
+          </ol>
+        </section>
+
+        <section class="sec" data-reveal>
+          <div class="help"><div><h2 class="h2">Need help choosing?</h2><p>Not sure which wheel hardness, bearings or frame fits your skates? Talk to our specialists.</p></div>
+          <a class="btn btn-wa" href="https://wa.me/917477804133?text=Hi%20Skate%20Go,%20I%20need%20technical%20assistance." target="_blank" rel="noopener"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.599 5.391l-.999 3.648zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>Chat on WhatsApp</a></div>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-      <span>Home</span>
-    </a>
-    <a href="shop.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-      <span>Categories</span>
-    </a>
-    <a href="search.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <span>Search</span>
-    </a>
-    <a href="cart.html" class="bottom-nav-item" data-action="open-cart">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-      <span class="bottom-nav-badge" id="bottom-nav-cart-badge" style="display:none;">0</span>
-      <span>Cart</span>
-    </a>
-    <a href="legal/contact.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-      <span>Contact</span>
-    </a>
-  </nav>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <a href="index.html" class="brand-logo mb-1">
-            <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-          </a>
-          <p class="footer-tagline">India's premier exclusive inline skating accessories retailer. Engineered for precision, speed, and maximum durability.</p>
-          <div class="footer-badge">INLINE ACCESSORIES ONLY</div>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-title">GUIDES</h4>
-          <ul class="footer-links">
-            <li><a href="legal/about.html">About Us</a></li>
-            <li><a href="legal/contact.html">Contact Us</a></li>
-            <li><a href="legal/contact.html">Support</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-title">POLICIES</h4>
-          <ul class="footer-links">
-            <li><a href="legal/privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="legal/refund-policy.html">Refund & Return Policy</a></li>
-            <li><a href="legal/shipping-policy.html">Shipping Policy</a></li>
-            <li><a href="legal/terms.html">Terms & Conditions</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2025 Skate Go. High Performance Inline Accessories. Domestic India Shipping Only.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/supabase.js"></script>
-  <script src="assets/js/cart-store.js"></script>
-  <script src="assets/js/cart-drawer.js"></script>
-  <script src="assets/js/home.js"></script>
+  <script>SG.foot()</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/js/supabase.js"></script>
+  <script defer src="assets/js/cart-store.js"></script>
+  <script defer src="assets/js/ui.js"></script>
+  <script defer src="assets/js/cart-drawer.js"></script>
+  <script defer src="assets/js/home.js"></script>
 </body>
 </html>

@@ -1,186 +1,52 @@
 /**
- * Skate Go - Categories Page Controller
- * Module 05: Dynamic Supabase Category Filtering, Clickable Cards & Skeleton Loading
+ * SKATE GO - Categories page
+ * Category filter (?category=slug), saved gear (?saved=1) and sorting over live Supabase products.
  */
+(async function () {
+  const { $, $$, esc, icon } = window.SG;
+  const grid = $('#catalog-products-grid'), chips = $('#category-filters'), sort = $('#sort-select'), count = $('#shop-count'), title = $('#shop-title'), sub = $('#shop-sub');
+  const q = new URLSearchParams(location.search);
+  let active = q.get('saved') ? 'saved' : (q.get('category') || 'all').toLowerCase();
+  const heading = title.textContent, intro = sub.textContent;
+  grid.innerHTML = SG.skeleton(6);
 
-document.addEventListener('DOMContentLoaded', async () => {
-  const gridContainer = document.getElementById('catalog-products-grid');
-  const categoryFiltersContainer = document.getElementById('category-filters');
-  const sortSelect = document.getElementById('sort-select');
+  let products = [], cats = [];
+  try { [products, cats] = await Promise.all([SG.products(), SG.categories().catch(() => [])]); }
+  catch (e) { grid.innerHTML = SG.failHTML; return; }
+  if (!['all', 'saved'].includes(active) && !cats.some(c => c.slug.toLowerCase() === active)) active = 'all';
 
-  let currentProducts = [];
-  let categoriesMap = {};
-  let activeCategorySlug = 'all';
+  chips.innerHTML = [['all', 'All gear'], ...cats.map(c => [c.slug.toLowerCase(), c.name]), ['saved', 'Saved']]
+    .map(([s, n]) => `<button class="chip" data-slug="${esc(s)}" aria-pressed="${s === active}">${s === 'saved' ? icon('heart') : ''}${esc(n)}</button>`).join('');
 
-  // Render initial skeleton loading state
-  if (gridContainer) {
-    gridContainer.innerHTML = Array(6).fill(0).map(() => `
-      <div class="skeleton-card" style="background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-md); padding:0.85rem; display:flex; flex-direction:column; gap:0.6rem;">
-        <div style="width:100%; aspect-ratio:1; background:var(--color-surface-secondary); border-radius:var(--radius-sm);"></div>
-        <div style="height:12px; width:70%; background:var(--color-surface-secondary); border-radius:4px;"></div>
-        <div style="height:12px; width:40%; background:var(--color-surface-secondary); border-radius:4px;"></div>
-      </div>
-    `).join('');
+  function render() {
+    const cat = cats.find(c => c.slug.toLowerCase() === active), saved = SG.saved();
+    let list = active === 'all' ? products : active === 'saved' ? products.filter(p => saved.includes(p.id)) : products.filter(p => p.categories?.slug?.toLowerCase() === active);
+    list = SG.rank(list);
+    if (sort.value === 'price-low') list.sort((a, b) => a.price - b.price);
+    if (sort.value === 'price-high') list.sort((a, b) => b.price - a.price);
+
+    title.textContent = cat ? cat.name : active === 'saved' ? 'Saved gear' : heading;
+    sub.textContent = cat ? (cat.description || '') : active === 'saved' ? 'Products you marked with the heart, kept on this device.' : intro;
+    sub.hidden = !sub.textContent;
+    count.innerHTML = `<b>${list.length}</b> ${list.length === 1 ? 'product' : 'products'}`;
+    grid.innerHTML = list.length ? list.map(SG.card).join('')
+      : `<div class="empty" style="grid-column:1/-1">${icon(active === 'saved' ? 'heart' : 'box')}<h3>${active === 'saved' ? 'Nothing saved yet' : 'No items available in this category'}</h3><p>${active === 'saved' ? 'Tap the heart on any product to keep it here.' : 'Have a look at the rest of the gear.'}</p><button class="btn btn-line" data-slug="all">Show all gear</button></div>`;
+    $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', c.dataset.slug === active));
   }
 
-  // Read URL query parameter
-  const urlParams = new URLSearchParams(window.location.search);
-  const categoryParam = urlParams.get('category');
-  if (categoryParam) {
-    activeCategorySlug = categoryParam.toLowerCase();
-  }
-
-  await loadCategories();
-  await loadCatalogProducts();
-
-  async function loadCategories() {
-    if (window.dbService && typeof window.dbService.getCategories === 'function') {
-      const res = await window.dbService.getCategories({ includeHidden: false });
-      if (res.success && res.data.length > 0) {
-        renderCategoryButtons(res.data);
-      }
-    }
-  }
-
-  function renderCategoryButtons(categories) {
-    if (!categoryFiltersContainer) return;
-
-    let html = `<button class="filter-btn ${activeCategorySlug === 'all' ? 'active' : ''}" data-slug="all">All Accessories</button>`;
-
-    categories.forEach(cat => {
-      categoriesMap[cat.id] = cat.name;
-      const isActive = activeCategorySlug === cat.slug.toLowerCase();
-      html += `<button class="filter-btn ${isActive ? 'active' : ''}" data-slug="${cat.slug}">${cat.name}</button>`;
-    });
-
-    categoryFiltersContainer.innerHTML = html;
-
-    // Attach click listeners
-    categoryFiltersContainer.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        categoryFiltersContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCategorySlug = btn.getAttribute('data-slug').toLowerCase();
-        renderProducts();
-      });
-    });
-  }
-
-  async function loadCatalogProducts() {
-    if (window.dbService && typeof window.dbService.getProducts === 'function') {
-      const res = await window.dbService.getProducts({ limit: 100 });
-      if (res.success && res.data) {
-        currentProducts = res.data;
-      }
-    }
-    renderProducts();
-  }
-
-  function renderProducts() {
-    if (!gridContainer) return;
-
-    let filtered = [...currentProducts];
-
-    // Filter by active category slug
-    if (activeCategorySlug !== 'all') {
-      filtered = filtered.filter(p => p.categories && p.categories.slug.toLowerCase() === activeCategorySlug);
-    }
-
-    // Sort
-    const sortValue = sortSelect ? sortSelect.value : 'newest';
-    if (sortValue === 'price-low') {
-      filtered.sort((a, b) => a.price - b.price);
-    } else if (sortValue === 'price-high') {
-      filtered.sort((a, b) => b.price - a.price);
-    }
-
-    if (filtered.length === 0) {
-      gridContainer.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--color-text-secondary);">No items available in this category.</div>`;
-      return;
-    }
-
-    // 2-Column Mobile-First Responsive Product Card Markup
-    gridContainer.innerHTML = filtered.map(p => {
-      const availableStock = Math.max(0, (p.stock_quantity || 0) - (p.reserved_stock || 0));
-      const isOutOfStock = availableStock <= 0;
-      const mainImg = Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : (p.image || 'assets/images/placeholder-gear.jpg');
-      const productLink = `product.html?slug=${p.slug || ''}&id=${p.id}`;
-      const hasDiscount = p.original_price && p.original_price > p.price;
-      const discountPct = hasDiscount ? Math.round(((p.original_price - p.price) / p.original_price) * 100) : 0;
-
-      return `
-        <article class="product-card ${isOutOfStock ? 'out-of-stock-card' : ''}" data-product-href="${productLink}" style="cursor: pointer;">
-          ${hasDiscount ? `<span class="product-discount-tag">${discountPct}% OFF</span>` : ''}
-          ${isOutOfStock ? `<span class="product-discount-tag" style="background:rgba(220,38,38,0.9); color:#fff;">OUT OF STOCK</span>` : ''}
-
-          <a href="${productLink}" class="product-card-image-wrapper">
-            <img src="${mainImg}" alt="${p.title}" loading="lazy" class="product-card-img" />
-          </a>
-
-          <div class="product-card-content">
-            <span class="product-category-tag">${p.categories?.name || 'INLINE GEAR'}</span>
-            <h3 class="product-title"><a href="${productLink}">${p.title}</a></h3>
-
-            <div class="product-price-row">
-              <div>
-                <span class="product-price">₹${(Number(p.price) || 0).toLocaleString('en-IN')}</span>
-                ${hasDiscount ? `<span class="product-orig-price">₹${Number(p.original_price).toLocaleString('en-IN')}</span>` : ''}
-              </div>
-            </div>
-
-            <div style="margin-top: auto; padding-top: 0.65rem;">
-              ${isOutOfStock ? `
-                <button class="btn btn-outline btn-sm btn-full" disabled style="opacity: 0.5; cursor: not-allowed; min-height: 36px;">
-                  OUT OF STOCK
-                </button>
-              ` : `
-                <button class="btn btn-primary btn-sm btn-full add-to-bag-btn" 
-                  data-id="${p.id}" 
-                  data-title="${p.title.replace(/"/g, '&quot;')}" 
-                  data-price="${p.price}"
-                  data-image="${mainImg}"
-                  style="min-height: 36px; padding: 0.4rem 0.6rem; font-size: 0.75rem;">
-                  + ADD TO CART
-                </button>
-              `}
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    // Entire card click handler
-    gridContainer.querySelectorAll('.product-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('button') || e.target.closest('a')) return;
-        const href = card.getAttribute('data-product-href');
-        if (href) window.location.href = href;
-      });
-    });
-
-    // Add To Cart Listeners
-    document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        const id = btn.getAttribute('data-id');
-        const title = btn.getAttribute('data-title');
-        const price = parseFloat(btn.getAttribute('data-price'));
-        const image = btn.getAttribute('data-image');
-
-        if (window.cartStore) {
-          window.cartStore.addItem({ id, title, price, quantity: 1, image });
-          btn.textContent = 'ADDED!';
-          setTimeout(() => { btn.textContent = '+ ADD TO CART'; }, 1000);
-          if (typeof window.openCartDrawer === 'function') {
-            window.openCartDrawer();
-          }
-        }
-      });
-    });
-  }
-
-  if (sortSelect) {
-    sortSelect.addEventListener('change', renderProducts);
-  }
-});
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-slug]');
+    if (!b) return;
+    active = b.dataset.slug;
+    history.replaceState(null, '', active === 'all' ? 'shop.html' : active === 'saved' ? 'shop.html?saved=1' : `shop.html?category=${encodeURIComponent(active)}`);
+    render();
+    const bar = $('.stick');
+    if (scrollY > bar.offsetTop) scrollTo({ top: bar.offsetTop - 60, behavior: SG.reduced ? 'auto' : 'smooth' });
+    $('.chip[aria-pressed="true"]', chips)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: SG.reduced ? 'auto' : 'smooth' });
+  });
+  sort.addEventListener('change', render);
+  addEventListener('sg_saved', () => { if (active === 'saved') render(); });
+  render();
+  const on = $('.chip[aria-pressed="true"]', chips);
+  if (on) chips.scrollLeft = on.offsetLeft - 60;
+})();

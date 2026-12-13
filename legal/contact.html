@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Contact & Technical Support | Skate Go India</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact &amp; Technical Support | Skate Go India</title>
   <meta name="description" content="Get direct technical fitment support for inline skating hardware, wheels, bearings, and order tracking across India.">
+  <meta name="theme-color" content="#1B0B0C">
+  <meta property="og:site_name" content="Skate Go">
+  <meta property="og:title" content="Contact &amp; Technical Support | Skate Go India">
+  <meta property="og:description" content="Get direct technical fitment support for inline skating hardware, wheels, bearings, and order tracking across India.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.skatego.in/assets/videos/ride-poster.jpg">
+  <link rel="canonical" href="https://www.skatego.in/legal/contact.html">
+  <link rel="icon" href="../assets/images/wheels/lit-red.webp" type="image/webp">
 
-  <!-- Immediate Non-Blocking Global Theme Initialization (FOUT Prevention) -->
+  <!-- Apply the saved theme before first paint -->
   <script>
-    (function() {
-      const savedTheme = localStorage.getItem('skate_go_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('skate_go_theme') || 'light'; } catch (e) {}
   </script>
 
-  <!-- CSS Dependencies (Relative paths for /legal/ directory) -->
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/header-footer.css">
-  <link rel="stylesheet" href="../assets/css/pages/legal.css">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/store/core.css">
+  <link rel="stylesheet" href="../assets/css/store/pages.css">
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -31,270 +35,37 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND6RK2Z8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <script src="../assets/js/shell.js" data-page="contact" data-base="../"></script>
 
-  <!-- GLOBAL PAGE LOADER -->
-  <div id="global-page-loader" class="global-page-loader">
-    <div class="loader-logo-wrap">
-      <span>SKATE</span><span class="logo-accent">GO</span>
-    </div>
-    <div class="loader-spinner"></div>
-  </div>
-
-  <!-- SITE HEADER -->
-  <header class="site-header">
-    <div class="header-inner container">
-      <a href="../index.html" class="brand-logo" aria-label="Skate Go Home">
-        <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav class="nav-desktop">
-        <a href="../index.html" class="nav-link">Home</a>
-        <a href="../shop.html" class="nav-link">Catalog</a>
-        <a href="../search.html" class="nav-link">Search</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link active">Support</a>
-      </nav>
-
-      <!-- Header Action Icons -->
-      <div class="header-actions">
-        <!-- Theme Toggle Button -->
-        <button class="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
-        <a href="../search.html" class="cart-icon-btn" aria-label="Search Gear">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </a>
-
-        <button class="cart-icon-btn" data-action="open-cart" aria-label="View Gear Bag">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="cart-count-badge" id="cart-count">0</span>
-        </button>
-
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
+  <main class="wrap">
+    <div class="page-h"><p style="margin:0 0 4px;color:var(--accent-text);font-weight:600">Specialist technical assistance</p><h1>Contact &amp; support</h1><p>Have technical questions regarding wheel durometers, bearing clearances, or frame pitch mounting? Speak directly with our certified inline gear specialists.</p></div>
+    <div class="two-col contact-col">
+      <div>
+        <section class="help" style="grid-template-columns:1fr;padding:22px 20px">
+          <div><h2 class="h2">Direct WhatsApp support</h2><p>Online daily, 10:00 AM to 8:00 PM IST. Get instant fitment advice, unboxing verification, or live order dispatch updates directly with our technical team.</p></div>
+          <a class="btn btn-wa" href="https://wa.me/917477804133?text=Hi%20Skate%20Go,%20I%20need%20technical%20assistance%20with%20my%20inline%20hardware." target="_blank" rel="noopener"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.599 5.391l-.999 3.648zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>Chat on WhatsApp</a>
+        </section>
+        <section class="panel ways" style="margin-top:14px;padding-block:6px">
+          <a href="tel:+917477804133"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3L11 8 9 9.500a11 11 0 0 0 5 5l1.500-2L20 14v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg><span><small>Support helpline</small><b>+91 74778 04133</b></span></a>
+          <a href="mailto:skatego.insupport@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span><small>Official email</small><b>skatego.insupport@gmail.com</b></span></a>
+          <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg><span><small>Fulfillment center</small><b>Kolkata, West Bengal, India 700001</b></span></div>
+        </section>
       </div>
-    </div>
-  </header>
-
-  <!-- MOBILE NAVIGATION DRAWER -->
-  <div id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true">
-    <div class="mobile-nav-header">
-      <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-      <button id="mobile-nav-close" class="close-btn" aria-label="Close Menu">&times;</button>
-    </div>
-    <nav class="mobile-nav-links">
-      <a href="../index.html" class="mobile-nav-link">Home</a>
-      <a href="../shop.html" class="mobile-nav-link">Catalog</a>
-      <a href="../search.html" class="mobile-nav-link">Search Gear</a>
-      <a href="about.html" class="mobile-nav-link">About Us</a>
-      <a href="contact.html" class="mobile-nav-link active">Technical Support</a>
-      <a href="shipping-policy.html" class="mobile-nav-link">Shipping Policy</a>
-    </nav>
-  </div>
-  <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
-
-  <!-- MAIN CONTENT -->
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section container" style="text-align: center; padding: 3rem 1rem 2rem;">
-      <span class="legal-tag">SPECIALIST TECHNICAL ASSISTANCE</span>
-      <h1 class="legal-title" style="margin-bottom: 0.75rem;">CONTACT & SUPPORT</h1>
-      <p style="max-width: 620px; margin: 0 auto; color: var(--color-text-secondary); line-height: 1.6;">
-        Have technical questions regarding wheel durometers, bearing clearances, or frame pitch mounting? Speak directly with our certified inline gear specialists.
-      </p>
-    </section>
-
-    <!-- CONTACT CONTAINER -->
-    <section class="container" style="padding-bottom: 5rem;">
-      <div class="contact-grid" style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 1060px; margin: 0 auto;">
-        
-        <!-- Left Column: Fast Support Channels -->
-        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-          
-          <!-- WhatsApp Direct Card -->
-          <div class="info-card" style="border-color: var(--color-primary);">
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
-              <span style="display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: #25D366; color: #000; border-radius: 50%;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-              </span>
-              <div>
-                <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--color-text-main);">Direct WhatsApp Support</h3>
-                <span style="font-size: 0.8rem; color: #22C55E; font-weight: 700;">● Online Daily (10:00 AM – 8:00 PM IST)</span>
-              </div>
-            </div>
-            <p style="font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 1.25rem; line-height: 1.6;">
-              Get instant fitment advice, unboxing verification, or live order dispatch updates directly with our technical team.
-            </p>
-            <a href="https://wa.me/917477804133?text=Hi%20Skate%20Go,%20I%20need%20technical%20assistance%20with%20my%20inline%20hardware." target="_blank" rel="noopener" class="btn btn-primary btn-full" style="background:#25D366; color:#000; border:none; font-weight:800;">
-              CHAT DIRECTLY ON WHATSAPP
-            </a>
-          </div>
-
-          <!-- Channel Info Cards -->
-          <div class="info-card">
-            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--color-text-main);">Direct Contact Channels</h3>
-            <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.88rem;">
-              <div>
-                <strong style="color: var(--color-text-main); display: block;">Support Helpline:</strong>
-                <a href="tel:+917477804133" style="color: var(--color-primary); font-weight: 700;">+91 74778 04133</a>
-              </div>
-              <div>
-                <strong style="color: var(--color-text-main); display: block;">Official Email:</strong>
-                <a href="mailto:skatego.insupport@gmail.com" style="color: var(--color-primary); font-weight: 700;">skatego.insupport@gmail.com</a>
-              </div>
-              <div>
-                <strong style="color: var(--color-text-main); display: block;">Fulfillment Center:</strong>
-                <span style="color: var(--color-text-secondary);">Kolkata, West Bengal, India 700001</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Column: Technical Support Form -->
-        <div class="info-card">
-          <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.35rem; color: var(--color-text-main);">SEND A TECHNICAL MESSAGE</h2>
-          <p style="font-size: 0.85rem; color: var(--color-text-secondary); margin-bottom: 1.5rem;">
-            Fill in your hardware setup or question below. Our team responds within 2 business hours.
-          </p>
-
-          <form id="contact-inquiry-form" class="contact-form">
-            <div class="form-group">
-              <label for="contact-name">Full Name *</label>
-              <input type="text" id="contact-name" class="form-control" placeholder="e.g. Rahul Sharma" required />
-            </div>
-
-            <div class="form-group">
-              <label for="contact-phone">WhatsApp Mobile Number *</label>
-              <input type="tel" id="contact-phone" class="form-control" placeholder="10-digit mobile number" required />
-            </div>
-
-            <div class="form-group">
-              <label for="contact-subject">Inquiry Subject *</label>
-              <select id="contact-subject" class="form-control">
-                <option value="Fitment & Hardware Advice">Wheel Durometer & Bearing Fitment</option>
+      <section class="panel"><h2>Send a technical message</h2><p class="muted" style="margin:-8px 0 18px;font-size:.94rem">Fill in your hardware setup or question below. Our team responds within 2 business hours.</p>
+        <form id="contact-inquiry-form">
+          <div class="field"><label for="contact-name">Full name</label><input class="input" type="text" id="contact-name" placeholder="Rahul Sharma" autocomplete="name" required></div>
+          <div class="field"><label for="contact-phone">WhatsApp mobile number</label><input class="input" type="tel" id="contact-phone" placeholder="10-digit mobile number" autocomplete="tel-national" required></div>
+          <div class="field"><label for="contact-subject">Inquiry subject</label><select class="input" id="contact-subject"><option value="Fitment & Hardware Advice">Wheel Durometer & Bearing Fitment</option>
                 <option value="Order Tracking & Dispatch">Order Status & Courier Tracking</option>
                 <option value="Return / Unboxing Verification">Return / Unboxing Verification</option>
                 <option value="Academy / Bulk Purchase">Academy / Bulk Speed Hardware Order</option>
-                <option value="General Inquiry">General Question</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="contact-order-id">Order ID (If Applicable)</label>
-              <input type="text" id="contact-order-id" class="form-control" placeholder="e.g. SL-202502-1234" />
-            </div>
-
-            <div class="form-group">
-              <label for="contact-message">Technical Details / Message *</label>
-              <textarea id="contact-message" class="form-control" placeholder="Describe your skate setup, boot mounting, wheel size, or query..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: 0.5rem;">
-              SEND INQUIRY VIA WHATSAPP &rarr;
-            </button>
-          </form>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-bottom-nav">
-    <a href="../index.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-      <span>Home</span>
-    </a>
-    <a href="../shop.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-      <span>Categories</span>
-    </a>
-    <a href="../search.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <span>Search</span>
-    </a>
-    <a href="../cart.html" class="bottom-nav-item" data-action="open-cart">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-      <span class="bottom-nav-badge" id="bottom-nav-cart-badge" style="display:none;">0</span>
-      <span>Cart</span>
-    </a>
-    <a href="legal/contact.html" class="bottom-nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-      <span>Contact</span>
-    </a>
-  </nav>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <a href="../index.html" class="brand-logo mb-1">
-            <span class="logo-text">SKATE<span class="logo-accent">GO</span></span>
-          </a>
-          <p class="footer-tagline">India's premier exclusive inline skating accessories retailer. Engineered for precision, speed, and maximum durability.</p>
-          <div class="footer-badge">INLINE ACCESSORIES ONLY</div>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-title">GUIDES</h4>
-          <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="contact.html">Support</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-title">POLICIES</h4>
-          <ul class="footer-links">
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="refund-policy.html">Refund & Return Policy</a></li>
-            <li><a href="shipping-policy.html">Shipping Policy</a></li>
-            <li><a href="terms.html">Terms & Conditions</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2025 Skate Go. High Performance Inline Accessories. Domestic India Shipping Only.</p>
-      </div>
+                <option value="General Inquiry">General Question</option></select></div>
+          <div class="field"><label for="contact-order-id">Order ID <small>(if you have one)</small></label><input class="input" type="text" id="contact-order-id" placeholder="SL-202502-1234"></div>
+          <div class="field"><label for="contact-message">Message</label><textarea class="input" id="contact-message" placeholder="Describe your skate setup, boot mounting, wheel size, or query" required></textarea></div>
+          <button type="submit" class="btn btn-wa btn-full"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.599 5.391l-.999 3.648zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>Send on WhatsApp</button>
+        </form></section>
     </div>
-  </footer>
-
-  <!-- Scripts with correct relative paths -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/js/supabase.js"></script>
-  <script src="../assets/js/cart-store.js"></script>
-  <script src="../assets/js/cart-drawer.js"></script>
-
-  <!-- Contact Form Routing to WhatsApp -->
+  </main>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const form = document.getElementById('contact-inquiry-form');
@@ -323,5 +94,10 @@
       });
     });
   </script>
+
+  <script>SG.foot()</script>
+  <script defer src="../assets/js/cart-store.js"></script>
+  <script defer src="../assets/js/ui.js"></script>
+  <script defer src="../assets/js/cart-drawer.js"></script>
 </body>
 </html>

@@ -13,45 +13,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function verifyCartNotEmpty() {
   const count = window.cartStore ? window.cartStore.getItemCount() : 0;
+  document.getElementById('checkout-full').hidden = count === 0;
+  document.getElementById('checkout-empty').hidden = count > 0;
   if (count === 0) {
-    alert('Your gear bag is empty. Redirecting to Categories...');
-    window.location.href = 'shop.html';
+    document.getElementById('checkout-empty').innerHTML = `<div class="empty">${SG.icon('cart')}<h2>Your cart is empty</h2><p>Add something to your cart first, then come back to check out.</p><a class="btn btn-red" href="shop.html">Shop all gear${SG.icon('arrow')}</a></div>`;
   }
 }
 
 function renderCheckoutSummary() {
   if (!window.cartStore) return;
   const state = window.cartStore.getCartState();
-  const itemsContainer = document.getElementById('checkout-items-list');
-  const countBadge = document.getElementById('summary-item-count');
+  const { esc, money } = SG;
 
-  if (countBadge) countBadge.textContent = state.itemCount;
+  document.getElementById('summary-item-count').textContent = state.itemCount;
+  document.getElementById('checkout-items-list').innerHTML = state.items.map(item => `
+    <div class="co-line">
+      <span class="ph">${SG.img(item.image, { sizes: '56px' })}</span>
+      <div><b>${esc(SG.name(item))}</b><small>${[`Qty ${item.quantity}`, item.selectedSize, item.selectedColor].filter(Boolean).map(esc).join(', ')}</small></div>
+      <span class="num">${money(item.price * item.quantity)}</span>
+    </div>`).join('');
+  document.getElementById('checkout-subtotal').textContent = money(state.subtotal);
+  document.getElementById('checkout-shipping').textContent = state.shippingFee === 0 ? 'Free' : money(state.shippingFee);
+  document.getElementById('checkout-total').textContent = money(state.total);
+}
 
-  if (itemsContainer) {
-    itemsContainer.innerHTML = state.items.map(item => `
-      <div class="checkout-item-row">
-        <img src="${item.image || 'assets/images/placeholder-gear.jpg'}" alt="${item.title}" class="checkout-item-thumb" />
-        <div class="checkout-item-info">
-          <h4 class="checkout-item-title">${item.title}</h4>
-          <span class="checkout-item-sub">
-            Qty: ${item.quantity} 
-            ${item.selectedSize ? `| Size: ${item.selectedSize}` : ''}
-            ${item.selectedColor ? `| Color: ${item.selectedColor}` : ''}
-          </span>
-        </div>
-        <span class="checkout-item-price">₹${(item.price * item.quantity).toLocaleString('en-IN')}</span>
-      </div>
-    `).join('');
-  }
-
-  document.getElementById('checkout-subtotal').textContent = `₹${state.subtotal.toLocaleString('en-IN')}`;
-  document.getElementById('checkout-weight').textContent = `${state.totalWeight || 0} g`;
-  
-  const shippingEl = document.getElementById('checkout-shipping');
-  shippingEl.textContent = state.shippingFee === 0 ? 'FREE' : `₹${state.shippingFee}`;
-  if (state.shippingFee === 0) shippingEl.style.color = '#00E676';
-
-  document.getElementById('checkout-total').textContent = `₹${state.total.toLocaleString('en-IN')}`;
+function showOrderSaved(orderNumber, whatsappUrl) {
+  document.getElementById('checkout-full').hidden = true;
+  const done = document.getElementById('checkout-empty');
+  done.hidden = false;
+  done.innerHTML = `<div class="thanks"><span class="tick">${SG.icon('check')}</span><h1>Order saved</h1><p>Order ID <b>${SG.esc(orderNumber)}</b></p><p class="muted">WhatsApp is opening with your order details. Press send there and we will reply with the official UPI QR code.</p><a class="btn btn-wa" href="${SG.esc(whatsappUrl)}">${SG.icon('wa')}Open WhatsApp</a><a class="link" href="index.html">Back to home</a></div>`;
+  window.scrollTo(0, 0);
 }
 
 async function generateFormattedOrderId() {
@@ -77,7 +68,10 @@ function bindCheckoutForm() {
 
     const submitBtn = document.getElementById('submit-order-btn');
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'PROCESSING & SAVING ORDER...';
+    const submitLabel = submitBtn.innerHTML;
+    const alertBox = document.getElementById('checkout-alert');
+    alertBox.hidden = true;
+    submitBtn.textContent = 'Saving your order...';
 
     const rawPhone = document.getElementById('customer_phone').value.trim();
     const formattedPhone = rawPhone.startsWith('+91') ? rawPhone : `+91${rawPhone}`;
@@ -165,9 +159,11 @@ function bindCheckoutForm() {
 
     // IF SAVING FAILS -> DO NOT OPEN WHATSAPP
     if (!saveSuccess) {
-      alert(`⚠️ Order Creation Error: ${saveErrorMessage}\n\nYour order could not be processed. Please try again.`);
+      console.error('[Skate Go Checkout] Order not saved:', saveErrorMessage);
+      alertBox.textContent = 'Your order could not be saved, so nothing was sent. Check your connection and press the button again.';
+      alertBox.hidden = false;
       submitBtn.disabled = false;
-      submitBtn.innerHTML = 'CONFIRM ORDER VIA WHATSAPP';
+      submitBtn.innerHTML = submitLabel;
       return;
     }
 
@@ -180,6 +176,7 @@ function bindCheckoutForm() {
     }
 
     // Redirect to WhatsApp
+    showOrderSaved(orderNumber, whatsappUrl);
     window.location.href = whatsappUrl;
   });
 }
@@ -211,6 +208,7 @@ function validateForm() {
     }
   });
 
+  if (!isValid) document.querySelector('.has-error')?.focus();
   return isValid;
 }
 
