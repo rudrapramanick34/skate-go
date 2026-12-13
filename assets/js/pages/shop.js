@@ -16,7 +16,10 @@
   if (!['all', 'saved'].includes(active) && !cats.some(c => c.slug.toLowerCase() === active)) active = 'all';
 
   chips.innerHTML = [['all', 'All gear'], ...cats.map(c => [c.slug.toLowerCase(), c.name]), ['saved', 'Saved']]
-    .map(([s, n]) => `<button class="chip" data-slug="${esc(s)}" aria-pressed="${s === active}">${s === 'saved' ? icon('heart') : ''}${esc(n)}</button>`).join('');
+    .map(([s, n]) => {
+      const c = cats.find(x => x.slug.toLowerCase() === s), src = c && SG.catImage(c, SG.rank(products.filter(p => p.category_id === c.id)));
+      return `<button class="chip${src ? ' pic' : ''}" data-slug="${esc(s)}" aria-pressed="${s === active}">${s === 'saved' ? icon('heart') : src ? `<span class="ph">${SG.img(src, { sizes: '40px', eager: true })}</span>` : ''}${esc(n)}</button>`;
+    }).join('');
 
   function render() {
     const cat = cats.find(c => c.slug.toLowerCase() === active), saved = SG.saved();

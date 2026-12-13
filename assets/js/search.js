@@ -16,18 +16,11 @@
 
   $('#category-filters').innerHTML = cats.map(c => `<label><input type="checkbox" value="${esc(c.id)}"><span>${esc(c.name)}</span></label>`).join('');
 
-  const ALIAS = { led: 'led|light', light: 'led|light', lights: 'led|light', lighting: 'led|light', chassis: 'frame', cone: 'cone', slalom: 'slalom|cone' };
-  const text = p => [p.title, p.description, p.categories?.name, p.brand, SG.list(p.colors).join(' '), SG.list(p.sizes).join(' ')].join(' ').toLowerCase().replace(/(\d)\s+mm/g, '$1mm');
-  const match = (p, words) => words.every(w => {
-    const hay = text(p);
-    return (ALIAS[w] || (w.length > 3 ? w.replace(/s$/, '') : w)).split('|').some(v => hay.includes(v));
-  });
-
   function run() {
-    const q = input.value.trim(), words = q.toLowerCase().replace(/(\d)\s+mm/g, '$1mm').split(/\s+/).filter(Boolean);
+    const q = input.value.trim();
     const picked = $$('#category-filters input:checked').map(i => i.value);
     const lo = min.value === '' ? 0 : Number(min.value), hi = max.value === '' ? Infinity : Number(max.value);
-    let list = SG.rank(products.filter(p => match(p, words) && (!picked.length || picked.includes(p.category_id)) && p.price >= lo && p.price <= hi));
+    let list = SG.rank(SG.search(products, q).filter(p => (!picked.length || picked.includes(p.category_id)) && p.price >= lo && p.price <= hi));
     if (sort.value === 'price-asc') list.sort((a, b) => a.price - b.price);
     if (sort.value === 'price-desc') list.sort((a, b) => b.price - a.price);
     if (sort.value === 'newest') list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));

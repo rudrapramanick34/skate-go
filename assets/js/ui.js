@@ -95,6 +95,41 @@
   SG.rank = a => [...a].sort((x, y) => (SG.stock(y) > 0) - (SG.stock(x) > 0) || !!y.is_featured - !!x.is_featured);
   SG.failHTML = `<div class="empty" style="grid-column:1/-1">${SG.icon('info')}<h3>Products could not load</h3><p>Check your connection and try again.</p><button class="btn btn-line" onclick="location.reload()">Try again</button></div>`;
 
+  // A photo uploaded for the category in the admin panel wins, otherwise the first product's photo
+  SG.catImage = (c, own) => (/\.supabase\.co\//.test(c.image_url || '') ? c.image_url : SG.images(own[0] || { image: c.image_url })[0]);
+
+  // Recently viewed, kept on this device
+  SG.seen = () => { try { return JSON.parse(localStorage.getItem('skate_go_seen')) || []; } catch (e) { return []; } };
+  SG.markSeen = id => { try { localStorage.setItem('skate_go_seen', JSON.stringify([id, ...SG.seen().filter(x => x !== id)].slice(0, 12))); } catch (e) { /* storage blocked */ } };
+
+  /* What belongs with this gear? A wheel takes two bearings, so 8 wheels need the 16 pack.
+     Returns { product, why } or null. */
+  SG.goesWith = (items, all) => {
+    const full = items.map(i => all.find(p => p.id === i.id)).filter(Boolean);
+    const is = (p, re) => re.test(p.categories?.slug || '');
+    const free = re => SG.rank(all.filter(p => is(p, re) && SG.stock(p) && !full.includes(p)));
+    const wheel = full.find(p => is(p, /wheel/)), bearing = full.find(p => is(p, /bearing/));
+    if (wheel && !bearing) {
+      const need = SG.pack(wheel) * 2, fit = free(/bearing/).filter(p => need && SG.pack(p) === need).sort((a, b) => a.price - b.price)[0];
+      if (fit) return { product: fit, why: `${SG.pack(wheel)} wheels need ${need} bearings` };
+    }
+    if (bearing && !wheel) {
+      const fit = free(/wheel/).find(p => SG.pack(p) * 2 === SG.pack(bearing));
+      if (fit) return { product: fit, why: `${SG.pack(bearing)} bearings fit ${SG.pack(fit)} wheels` };
+    }
+    const cone = free(/cone/)[0];
+    return full.length && cone && !full.some(p => is(p, /cone/)) ? { product: cone, why: 'Practise slalom with these' } : null;
+  };
+
+  // Used by the search page and by instant search
+  const ALIAS = { led: 'led|light', light: 'led|light', lights: 'led|light', lighting: 'led|light', chassis: 'frame', cone: 'cone', slalom: 'slalom|cone' };
+  const tidy = s => s.toLowerCase().replace(/(\d)\s+mm/g, '$1mm');
+  const hay = p => tidy([p.title, p.description, p.categories?.name, p.brand, list(p.colors).join(' '), list(p.sizes).join(' ')].join(' '));
+  SG.search = (products, query) => {
+    const words = tidy(query.trim()).split(/\s+/).filter(Boolean);
+    return products.filter(p => { const h = hay(p); return words.every(w => (ALIAS[w] || (w.length > 3 ? w.replace(/s$/, '') : w)).split('|').some(v => h.includes(v))); });
+  };
+
   /* ---------- Images ----------
      Product photos are 1-2 MB PNGs. On Vercel they are resized and converted to
      WebP/AVIF on the fly (see vercel.json). Anywhere else, or if that fails,
@@ -153,12 +188,13 @@
     const tag = !s ? '<span class="tag out">Out of stock</span>'
       : SG.isLow(p) ? `<span class="tag low">Only ${s} left</span>`
       : off ? `<span class="tag">-${off}%</span>` : '';
-    return `<article class="card${s ? '' : ' sold'}">
+    const dots = list(p.colors).filter(swatch);
+    return `<article class="card${s ? '' : ' sold'}" data-id="${esc(p.id)}">
       <a class="ph" href="${SG.link(p)}" tabindex="-1" aria-hidden="true">${SG.img(SG.images(p)[0], { sizes: '(min-width:960px) 280px, (min-width:700px) 33vw, 48vw' })}</a>
       ${tag}${SG.saveBtn(p.id)}
       <div class="in">
         <h3><a href="${SG.link(p)}">${esc(SG.name(p))}</a></h3>
-        <p class="meta">${pack ? `Pack of ${pack}` : esc(p.categories?.name || '')}</p>
+        <p class="meta">${pack ? `Pack of ${pack}` : esc(p.categories?.name || '')}${dots.length > 1 ? `<span class="dots" role="img" aria-label="${dots.length} colours">${dots.slice(0, 6).map(c => `<i style="--sw:${swatch(c)}"></i>`).join('')}</span>` : ''}</p>
         <div class="buy"><span><span class="price">${SG.money(p.price)}</span>${off ? `<s class="was">${SG.money(p.original_price)}</s>` : ''}</span>
         ${s ? `<button class="add" data-add="${esc(p.id)}" aria-label="Add ${esc(SG.name(p))} to cart">${SG.icon('plus')}</button>` : ''}</div>
       </div></article>`;
@@ -172,6 +208,7 @@
     if (/multi/.test(k)) return 'conic-gradient(#E0262B,#F6C915,#1FA64A,#1F6FE5,#F0409B,#E0262B)';
     return SW[Object.keys(SW).find(n => k.includes(n))];
   };
+  SG.swatch = swatch;
   SG.optionsHTML = (p, uid) => {
     const group = (label, name, items) => !items.length ? '' : `<fieldset class="opt"><legend>${label}: <b data-echo>${esc(items[0])}</b></legend><div class="opts">${
       items.map((v, i) => `<label><input type="radio" name="${uid}-${name}" data-opt="${name}" value="${esc(v)}"${i ? '' : ' checked'}><span>${name === 'color' && swatch(v) ? `<i style="--sw:${swatch(v)}"></i>` : ''}${esc(v)}</span></label>`).join('')}</div></fieldset>`;
@@ -204,8 +241,24 @@
     SG.addToCart(p);
     btn.classList.add('done'); btn.innerHTML = SG.icon('check');
     setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = SG.icon('plus'); }, 1400);
-    window.openCartDrawer?.();
+    SG.fly($('.ph img', btn.closest('.card, .with'))).then(() => window.openCartDrawer?.());
   }
+  // The photo flies into the cart icon. Skipped inside open sheets or when motion is off.
+  SG.fly = img => {
+    const to = $$('[data-action="open-cart"]').find(a => a.offsetWidth);
+    if (!img || !to || SG.reduced || $('dialog[open]') || !img.animate) return Promise.resolve();
+    const a = img.getBoundingClientRect(), b = to.getBoundingClientRect(), size = Math.min(a.width, 180), c = img.cloneNode();
+    c.className = 'fly'; c.removeAttribute('data-photo');
+    c.style.cssText = `width:${size}px;height:${size}px;left:${a.left + (a.width - size) / 2}px;top:${a.top + (a.height - size) / 2}px`;
+    document.body.append(c);
+    const x = b.left + b.width / 2 - (a.left + a.width / 2), y = b.top + b.height / 2 - (a.top + a.height / 2);
+    navigator.vibrate?.(10);
+    return c.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: `translate(${x * .35}px, ${y * .35 - 70}px) scale(.62)`, opacity: 1, offset: .45 },
+      { transform: `translate(${x}px, ${y}px) scale(.1)`, opacity: .5 }
+    ], { duration: 520, easing: 'cubic-bezier(.4, 0, .3, 1)' }).finished.catch(() => {}).then(() => c.remove());
+  };
   function pickSheet(p) {
     $('#pick-sheet')?.remove();
     document.body.insertAdjacentHTML('beforeend', `<dialog class="sheet" id="pick-sheet" aria-labelledby="pick-title">
@@ -240,6 +293,8 @@
     const t = e.target;
     const hit = s => t.closest?.(s);
     let el;
+    if ((el = hit('.card a[href*="product.html"]'))) remember(el.closest('.card'));
+    if (hit('a[href$="search.html"]') && SG.page !== 'search' && window.dbService && !e.ctrlKey && !e.metaKey) { e.preventDefault(); openFind(); return; }
     if ((el = hit('[data-save]'))) { e.preventDefault(); toggleSave(el); }
     else if ((el = hit('[data-add]'))) { e.preventDefault(); quickAdd(el); }
     else if (hit('[data-menu]')) $('#menu-sheet').showModal();
@@ -256,6 +311,50 @@
     b.append(s);
     s.addEventListener('animationend', () => s.remove());
   });
+
+  /* ---------- Opening a product ----------
+     Hands the photo, name and price that are already on screen to the product page, so it
+     shows them at once and the photo can glide from the card into place (see product.html). */
+  const unname = () => $$('.ph').forEach(x => { x.style.viewTransitionName = ''; });
+  function remember(card) {
+    const p = known.get(card.dataset.id), ph = $('.ph', card), img = $('img', ph);
+    if (!p || !img?.naturalWidth) return;
+    unname();
+    const r = ph.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) ph.style.viewTransitionName = 'pdp-photo';
+    try { sessionStorage.setItem('sg_from', JSON.stringify({ id: p.id, src: img.currentSrc, night: ph.classList.contains('night'), name: SG.name(p), price: SG.money(p.price) })); } catch (e) { /* storage blocked */ }
+  }
+  addEventListener('pageshow', e => { if (e.persisted) unname(); });
+
+  /* ---------- Instant search ---------- */
+  let found = [];
+  const findRow = p => `<a class="f-row" href="${SG.link(p)}"><span class="ph">${SG.img(SG.images(p)[0], { sizes: '60px' })}</span><span><b>${esc(SG.name(p))}</b><small>${SG.pack(p) ? `Pack of ${SG.pack(p)}` : esc(p.categories?.name || '')}${SG.stock(p) ? '' : ', out of stock'}</small></span><span class="price">${SG.money(p.price)}</span></a>`;
+  function drawFind() {
+    const q = $('#find input').value.trim(), body = $('#find .sheet-body');
+    if (q) {
+      const hits = SG.rank(SG.search(found, q));
+      body.innerHTML = hits.length
+        ? hits.slice(0, 7).map(findRow).join('') + (hits.length > 7 ? `<a class="link" href="${SG.base}search.html?q=${encodeURIComponent(q)}">All ${hits.length} results${SG.icon('arrow')}</a>` : '')
+        : `<div class="empty">${SG.icon('search')}<h3>No matching gear</h3><p>Try a shorter word, or ask us on WhatsApp.</p><a class="btn btn-line" href="${esc(SG.wa(`Hi Skate Go, do you have: ${q}`))}" target="_blank" rel="noopener">${SG.icon('wa')}Ask on WhatsApp</a></div>`;
+      return;
+    }
+    const seen = SG.seen().map(id => found.find(p => p.id === id)).filter(Boolean).slice(0, 4);
+    body.innerHTML = `<div class="f-tags">${['LED wheels', '80mm', '110mm', 'ABEC 9', 'Cones', 'Frame'].map(t => `<button class="chip" data-q-set="${t}">${t}</button>`).join('')}</div>
+      <h3>${seen.length ? 'You looked at these' : 'In the store'}</h3>${(seen.length ? seen : SG.rank(found).slice(0, 4)).map(findRow).join('')}`;
+  }
+  async function openFind() {
+    if (!$('#find')) {
+      document.body.insertAdjacentHTML('beforeend', `<dialog class="sheet find-sheet" id="find" aria-label="Search">
+        <form class="find" action="${SG.base}search.html" role="search">${SG.icon('search')}<input type="search" name="q" placeholder="Try LED, 80mm or bearings" aria-label="Search products" autocomplete="off" enterkeyhint="search" autofocus><button type="button" class="ibtn" data-close aria-label="Close search">${SG.icon('close')}</button></form>
+        <div class="sheet-body" aria-live="polite"></div></dialog>`);
+      $('#find input').addEventListener('input', drawFind);
+      $('#find').addEventListener('click', e => { const c = e.target.closest('[data-q-set]'); if (c) { $('#find input').value = c.dataset.qSet; drawFind(); } });
+    }
+    $('#find').showModal();
+    $('#find input').select();
+    try { found = await SG.products(); } catch (e) { $('#find .sheet-body').innerHTML = SG.failHTML; return; }
+    drawFind();
+  }
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(x => {

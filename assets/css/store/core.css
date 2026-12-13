@@ -157,7 +157,7 @@ button { background: none; border: 0; cursor: pointer; touch-action: manipulatio
 .ibtn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-m); transition: background-color .2s; }
 @media (hover: hover) { .ibtn:hover { background: var(--surface-2); } }
 
-.link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; font-size: .92rem; color: var(--accent-text); }
+.link { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; font-size: .92rem; color: var(--accent-text); }
 .link .ic { width: 17px; height: 17px; transition: transform .3s var(--ease); }
 .link:hover .ic { transform: translateX(3px); }
 
@@ -252,6 +252,9 @@ dialog::backdrop { background: rgba(12, 7, 7, .6); backdrop-filter: blur(3px); -
 .card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .card .in { padding: 11px 2px 0; display: flex; flex-direction: column; flex: 1; gap: 3px; }
 .card .meta { font-size: .82rem; color: var(--muted); min-height: 1.5em; }
+.card .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.dots { display: inline-flex; }
+.dots i { width: 13px; height: 13px; border-radius: 50%; background: var(--sw); box-shadow: 0 0 0 1.5px var(--bg), inset 0 0 0 1px rgba(30, 24, 24, .18); margin-left: -3px; }
 .card .buy { margin-top: auto; padding-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .price { font-weight: 750; font-size: 1.1rem; font-stretch: 106%; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .was { font-size: .82rem; color: var(--muted); text-decoration: line-through; margin-left: 5px; font-variant-numeric: tabular-nums; }
@@ -317,6 +320,36 @@ dialog::backdrop { background: rgba(12, 7, 7, .6); backdrop-filter: blur(3px); -
 .empty p { color: var(--muted); max-width: 36ch; }
 .empty .btn { margin-top: 8px; }
 
+.with { position: relative; display: grid; grid-template-columns: 64px 1fr 44px; gap: 12px; align-items: center; margin-top: 16px; padding: 10px; border-radius: 14px; background: var(--surface-2); }
+.with .ph { border-radius: 9px; }
+.with small { display: block; color: var(--accent-text); font-weight: 600; font-size: .82rem; }
+.with b { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: .92rem; font-weight: 600; }
+.with .price { font-size: .98rem; }
+.ship { position: relative; }
+.burst { position: absolute; left: 24px; top: 23px; }
+.burst i { position: absolute; width: 7px; height: 7px; margin: -3px; border-radius: 50%; background: var(--c); animation: burst .9s var(--ease) .25s both; }
+@keyframes burst { 0% { transform: rotate(var(--a)); opacity: 0; } 15% { opacity: 1; } 100% { transform: rotate(var(--a)) translateX(64px) scale(.2); opacity: 0; } }
+.fly { position: fixed; z-index: 80; border-radius: 18px; object-fit: cover; pointer-events: none; box-shadow: 0 16px 40px rgba(30, 10, 10, .35); background: var(--tile); }
+
+/* ---------- Instant search ---------- */
+.find-sheet { inset: 0; height: 100dvh; max-height: none; border-radius: 0; background: var(--bg); }
+.find-sheet[open] { animation: find .3s var(--ease); }
+@keyframes find { from { opacity: 0; transform: translateY(-14px); } }
+.find-sheet > .find { margin: 10px var(--gut) 4px; }
+.find-sheet h3 { font-size: 1rem; margin: 18px 0 4px; }
+.f-tags { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
+.f-row { display: grid; grid-template-columns: 60px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.f-row .ph { border-radius: 10px; }
+.f-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; font-weight: 600; line-height: 1.3; }
+.f-row small { color: var(--muted); font-size: .84rem; }
+.f-row .price { font-size: 1rem; }
+
+/* ---------- Page changes: header and bottom bar stay put, the photo glides ---------- */
+.head { view-transition-name: head; }
+.bnav { view-transition-name: bnav; }
+::view-transition-group(pdp-photo) { animation-duration: .42s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+::view-transition-old(pdp-photo), ::view-transition-new(pdp-photo) { height: 100%; width: 100%; object-fit: cover; }
+
 /* ---------- Toast ---------- */
 .toast { position: fixed; z-index: 90; left: 50%; bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom)); transform: translate(-50%, 24px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--cream); padding: 12px 18px; border-radius: var(--r-m); font-size: .92rem; font-weight: 550; width: max-content; max-width: calc(100vw - 32px); transition: .35s var(--ease); }
 [data-theme="dark"] .toast { background: var(--cream); color: var(--ink); }
@@ -345,6 +378,9 @@ dialog::backdrop { background: rgba(12, 7, 7, .6); backdrop-filter: blur(3px); -
   .sheet { inset: 0 0 0 auto; width: 440px; height: 100dvh; max-height: 100dvh; border-radius: 22px 0 0 22px; }
   .sheet[open] { animation-name: left; }
   .sheet.bye { animation-name: right; }
+  .find-sheet { inset: 24px 0 auto; margin: 0 auto; width: min(640px, calc(100vw - 48px)); height: auto; max-height: calc(100dvh - 48px); border-radius: 20px; padding-top: 6px; }
+  .find-sheet[open] { animation-name: find; }
+  .find-sheet.bye { animation: fade .18s reverse forwards; }
   @keyframes left { from { transform: translateX(100%); } }
   @keyframes right { to { transform: translateX(100%); } }
 }

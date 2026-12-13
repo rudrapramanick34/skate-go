@@ -13,6 +13,8 @@
   <meta property="og:image" content="https://www.skatego.in/assets/videos/ride-poster.jpg">
   <link rel="canonical" href="https://www.skatego.in/">
   <link rel="icon" href="assets/images/wheels/lit-red.webp" type="image/webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
 
   <!-- Apply the saved theme before first paint -->
   <script>
@@ -70,37 +72,41 @@
       <div class="wrap">
         <ul class="perks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 6H14v10.500H2.500zM14 9.500h4l3.500 3.500v3.500H14"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17.500" cy="17.500" r="1.800"/></svg><div><b>Free shipping</b><span>On orders above ₹1,000</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H9M4 9l4.500-4.500M4 9l4.500 4.500"/></svg><div><b>Easy returns</b><span>5 days, with unboxing video</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 5 6v5.500c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg><div><b>100% genuine</b><span>Quality verified hardware</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.4-4.6a8.4 8.4 0 1 1 15.6-4.2z"/></svg><div><b>Expert support</b><span>Direct on WhatsApp</span></div></li></ul>
 
-        <section class="sec" data-reveal>
-          <div class="sec-h"><h2>Shop by category</h2><a class="link" href="shop.html">View all<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-          <div class="cats" id="home-categories"></div>
-        </section>
-
         <section class="sec">
-          <div class="sec-h"><h2>Trending products</h2><a class="link" href="shop.html">View all<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-          <div class="grid" id="homeTrendingGrid"></div>
+          <div class="sec-h"><h2>Trending products</h2><a class="link" id="all-link" href="shop.html">View all<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="grid rail" id="homeTrendingGrid"></div>
         </section>
       </div>
 
-      <section class="setup" id="setup" data-size="80" aria-labelledby="setup-title">
+      <section class="setup" id="setup" aria-labelledby="setup-title">
         <div class="wrap">
-          <div>
-            <h2 class="h2" id="setup-title">How many do you need?</h2>
-            <p class="muted">Pick your skate setup. Each wheel takes two bearings, and we count both skates.</p>
-            <fieldset class="seg"><legend class="sr">Skate setup</legend>
+          <div class="b-top">
+            <h2 class="h2" id="setup-title">Build your setup</h2>
+            <p>Pick a size and a light. We match the right number of wheels and bearings.</p>
+          </div>
+          <div class="b-view">
+            <div class="b-dock"><div class="b-stage" id="b-stage" aria-hidden="true"></div></div>
+            <p class="b-count" id="b-count" aria-live="polite"></p>
+          </div>
+          <div class="b-form">
+            <fieldset class="seg"><legend class="sr">Wheel size</legend>
               <label><input type="radio" name="setup" value="80" checked><span>4 × 80mm</span></label>
               <label><input type="radio" name="setup" value="110"><span>3 × 110mm</span></label>
             </fieldset>
-            <svg class="rig" viewBox="0 0 400 146" aria-hidden="true"><path class="floor" d="M0 141.500h400"/><path class="rail" d="M50 26q-8 0-8 8l10 62q2 9 11 9h274q9 0 11-9l10-62q0-8-8-8z" opacity=".55"/><g class="w1"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><g class="w2"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><g class="w3"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><g class="w4"><circle class="tyre" r="40"/><circle class="hub" r="17"/><circle class="bolt" r="5.5"/></g><path class="rail" d="M78 14h244q10 0 12 8l4 18H62l4-18q2-8 12-8z"/></svg>
-            <div class="kit-n" aria-live="polite"><div><b id="kit-wheels">8</b><span>wheels</span></div><div><b id="kit-bearings">16</b><span>bearings</span></div></div>
+            <h3>Wheels</h3>
+            <div class="b-list" id="b-wheels" role="radiogroup" aria-label="Wheels"></div>
+            <div id="b-colours"></div>
+            <h3 id="b-bearings-h">Bearings</h3>
+            <div class="b-list" id="b-bearings" role="radiogroup" aria-label="Bearings"></div>
+            <div class="b-total" id="b-total"></div>
           </div>
-          <div class="grid" id="kit-grid"></div>
         </div>
       </section>
 
       <div class="wrap">
         <section class="sec">
-          <div class="sec-h"><h2>More gear</h2><a class="link" href="shop.html">View all<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-          <div class="grid" id="homeFeaturedGrid"></div>
+          <div class="sec-h"><h2>Shop by category</h2></div>
+          <div class="cats" id="home-categories"></div>
         </section>
       </div>
 
@@ -114,6 +120,11 @@
       </section>
 
       <div class="wrap">
+        <section class="sec" id="seen" hidden>
+          <div class="sec-h"><h2>You looked at these</h2></div>
+          <div class="grid rail" id="seen-rail"></div>
+        </section>
+
         <section class="sec" data-reveal>
           <h2 class="h2">How ordering works</h2>
           <ol class="steps" style="margin-top:20px">
@@ -137,6 +148,7 @@
   <script defer src="assets/js/supabase.js"></script>
   <script defer src="assets/js/cart-store.js"></script>
   <script defer src="assets/js/ui.js"></script>
+  <script defer src="assets/js/wheel.js"></script>
   <script defer src="assets/js/cart-drawer.js"></script>
   <script defer src="assets/js/home.js"></script>
 </body>

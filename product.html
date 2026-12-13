@@ -12,6 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.skatego.in/assets/videos/ride-poster.jpg">
   <link rel="icon" href="assets/images/wheels/lit-red.webp" type="image/webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
 
   <!-- Apply the saved theme before first paint -->
   <script>
@@ -39,6 +41,19 @@
 
   <main class="wrap">
     <div id="pdp-main-content"></div>
+    <script>
+      // Show the tapped card's photo, name and price at once, while the full product loads
+      (function () {
+        var f, q = new URLSearchParams(location.search);
+        var esc = function (s) { var d = document.createElement('i'); d.textContent = s; return d.innerHTML.replace(/"/g, '&quot;'); };
+        try { f = JSON.parse(sessionStorage.getItem('sg_from')); } catch (e) {}
+        if (f && f.id === q.get('id')) {
+          SG.from = f;
+          document.getElementById('pdp-main-content').innerHTML = '<div class="pdp"><div class="gal"><div class="gal-track"><span class="ph' + (f.night ? ' night' : '') + '" style="view-transition-name:pdp-photo"><img class="ok" src="' + esc(f.src) + '" alt=""></span></div></div><div><h1 style="margin-top:20px">' + esc(f.name) + '</h1><div class="now"><span class="price">' + esc(f.price) + '</span></div><div class="skel"><i></i><i></i></div></div></div>';
+        }
+        addEventListener('pagereveal', function (e) { if (e.viewTransition) SG.arrived = e.viewTransition.finished.catch(function () {}); });
+      })();
+    </script>
     <section class="sec" id="related"><div class="sec-h"><h2>You may also need</h2></div><div class="grid" id="related-products-grid"></div></section>
   </main>
 
@@ -47,6 +62,7 @@
   <script defer src="assets/js/supabase.js"></script>
   <script defer src="assets/js/cart-store.js"></script>
   <script defer src="assets/js/ui.js"></script>
+  <script defer src="assets/js/wheel.js"></script>
   <script defer src="assets/js/cart-drawer.js"></script>
   <script defer src="assets/js/product.js"></script>
 </body>
