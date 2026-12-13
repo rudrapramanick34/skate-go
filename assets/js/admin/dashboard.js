@@ -282,7 +282,7 @@ function populateAllSettingsForms() {
   document.getElementById('setting-instagram-url').value = s.instagram_url || '';
   document.getElementById('setting-facebook-url').value = s.facebook_url || '';
   document.getElementById('setting-youtube-url').value = s.youtube_url || '';
-  document.getElementById('setting-website-url').value = s.website_url || '';
+  document.getElementById('setting-website-url').value = s.social_links?.website || '';
 
   // Section 2: Payment Settings
   document.getElementById('setting-upi-id').value = s.upi_id || '';
@@ -291,8 +291,8 @@ function populateAllSettingsForms() {
   document.getElementById('toggle-allow-cod').checked = s.enable_cod ?? true;
 
   // Section 3: Shipping Settings
-  document.getElementById('setting-free-shipping-amount').value = s.free_shipping_amount || 2999;
-  document.getElementById('setting-flat-shipping-charge').value = s.flat_shipping_charge || 99;
+  document.getElementById('setting-free-shipping-amount').value = s.free_shipping_amount ?? 1000;
+  document.getElementById('setting-flat-shipping-charge').value = s.flat_shipping_charge ?? 60;
   document.getElementById('setting-delivery-days').value = s.estimated_delivery_days || '3 - 5 Business Days';
   document.getElementById('setting-default-courier').value = s.default_courier || 'BlueDart / Delhivery';
 
@@ -305,21 +305,21 @@ function populateAllSettingsForms() {
   document.getElementById('policy-support').value = s.support_page || '';
 
   // Section 5: Homepage Settings
-  document.getElementById('toggle-announcement').checked = s.announcement_bar_enabled ?? true;
-  document.getElementById('setting-announcement-text').value = s.announcement_bar_text || '';
-  document.getElementById('setting-hero-title').value = s.hero_banner_title || '';
-  document.getElementById('setting-hero-subtitle').value = s.hero_banner_subtitle || '';
-  document.getElementById('setting-hero-image').value = s.hero_banner_image || '';
-  document.getElementById('setting-hero-cta-text').value = s.hero_banner_cta_text || '';
-  document.getElementById('setting-hero-cta-link').value = s.hero_banner_cta_link || '';
+  document.getElementById('toggle-announcement').checked = s.announcement_bar?.enabled ?? true;
+  document.getElementById('setting-announcement-text').value = s.announcement_bar?.text || '';
+  document.getElementById('setting-hero-title').value = s.hero_title || '';
+  document.getElementById('setting-hero-subtitle').value = s.hero_subtitle || '';
+  document.getElementById('setting-hero-image').value = s.hero_image_url || '';
+  document.getElementById('setting-hero-cta-text').value = s.hero_button_text || '';
+  document.getElementById('setting-hero-cta-link').value = s.hero_button_link || '';
 
   // Section 6: SEO Settings
   document.getElementById('setting-seo-title').value = s.seo_default_title || '';
-  document.getElementById('setting-meta-keywords').value = s.meta_keywords || '';
+  document.getElementById('setting-meta-keywords').value = s.seo_keywords || '';
   document.getElementById('setting-seo-description').value = s.seo_default_description || '';
   document.getElementById('setting-og-image').value = s.og_image || '';
-  document.getElementById('setting-twitter-card').value = s.twitter_card_image || '';
-  document.getElementById('setting-google-verification').value = s.google_verification || '';
+  document.getElementById('setting-twitter-card').value = s.social_links?.twitter_card_image || '';
+  document.getElementById('setting-google-verification').value = s.google_site_verification || '';
 
   // Section 7: Maintenance Mode Toggle
   document.getElementById('toggle-maintenance-mode').checked = s.maintenance_mode ?? false;
@@ -341,13 +341,16 @@ async function saveStoreInfo(e) {
     instagram_url: document.getElementById('setting-instagram-url').value,
     facebook_url: document.getElementById('setting-facebook-url').value,
     youtube_url: document.getElementById('setting-youtube-url').value,
-    website_url: document.getElementById('setting-website-url').value,
+    social_links: {
+      ...(globalSettings.social_links || {}),
+      website: document.getElementById('setting-website-url').value,
+      twitter_card_image: document.getElementById('setting-twitter-card').value
+    },
     seo_default_title: document.getElementById('setting-seo-title').value,
-    meta_keywords: document.getElementById('setting-meta-keywords').value,
+    seo_keywords: document.getElementById('setting-meta-keywords').value,
     seo_default_description: document.getElementById('setting-seo-description').value,
     og_image: document.getElementById('setting-og-image').value,
-    twitter_card_image: document.getElementById('setting-twitter-card').value,
-    google_verification: document.getElementById('setting-google-verification').value
+    google_site_verification: document.getElementById('setting-google-verification').value
   };
 
   const res = await window.dbService.updateStoreSettings(payload);
@@ -398,7 +401,7 @@ async function saveStorePolicies(e) {
 
   const res = await window.dbService.updateStoreSettings(payload);
   if (res.success) {
-    alert('Store Policies saved! Frontend pages will update automatically.');
+    alert('Store Policies saved. Note: the policy pages on the website have their own fixed text.');
   } else {
     alert(`Save failed: ${res.error}`);
   }
@@ -410,13 +413,16 @@ async function saveStorePolicies(e) {
 async function saveHomepageSettings(e) {
   e.preventDefault();
   const payload = {
-    announcement_bar_enabled: document.getElementById('toggle-announcement').checked,
-    announcement_bar_text: document.getElementById('setting-announcement-text').value,
-    hero_banner_title: document.getElementById('setting-hero-title').value,
-    hero_banner_subtitle: document.getElementById('setting-hero-subtitle').value,
-    hero_banner_image: document.getElementById('setting-hero-image').value,
-    hero_banner_cta_text: document.getElementById('setting-hero-cta-text').value,
-    hero_banner_cta_link: document.getElementById('setting-hero-cta-link').value
+    announcement_bar: {
+      ...(globalSettings.announcement_bar || {}),
+      enabled: document.getElementById('toggle-announcement').checked,
+      text: document.getElementById('setting-announcement-text').value
+    },
+    hero_title: document.getElementById('setting-hero-title').value,
+    hero_subtitle: document.getElementById('setting-hero-subtitle').value,
+    hero_image_url: document.getElementById('setting-hero-image').value,
+    hero_button_text: document.getElementById('setting-hero-cta-text').value,
+    hero_button_link: document.getElementById('setting-hero-cta-link').value
   };
 
   const res = await window.dbService.updateStoreSettings(payload);
@@ -464,7 +470,7 @@ async function exportStoreSettingsJSON() {
   if (!settingsRes.success || !settingsRes.data) return alert('Failed to fetch store settings for backup.');
 
   // Update last backup timestamp
-  await window.dbService.updateStoreSettings({ last_backup_at: new Date().toISOString() });
+  await window.dbService.updateStoreSettings({ backup_last_run: new Date().toISOString() });
 
   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(settingsRes.data, null, 2));
   const link = document.createElement('a');
@@ -600,7 +606,7 @@ async function runSystemDiagnostics() {
   if (syncEl) syncEl.textContent = new Date().toLocaleTimeString();
 
   const backupEl = document.getElementById('sh-backup');
-  if (backupEl && globalSettings.last_backup_at) {
-    backupEl.textContent = new Date(globalSettings.last_backup_at).toLocaleString();
+  if (backupEl && globalSettings.backup_last_run) {
+    backupEl.textContent = new Date(globalSettings.backup_last_run).toLocaleString();
   }
 }

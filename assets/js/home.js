@@ -95,7 +95,7 @@
     more.closest('section').hidden = !rest.length;
 
     const led = ranked.find(p => /led|light/i.test(p.title) && SG.stock(p) && SG.list(p.colors).includes('Multi-Colour')) || ranked.find(p => /led|light/i.test(p.title));
-    if (led) { $('#hero-led').href = SG.link(led); $('#hero-price').innerHTML = `<span class="price">${SG.money(led.price)}</span> for a pack of ${SG.pack(led)}`; }
+    if (led) { $('#hero-led').href = SG.link(led); $('#hero-price').innerHTML = `<span class="price">${SG.money(led.price)}</span> ${SG.pack(led) ? `for a pack of ${SG.pack(led)}` : ''}`; }
 
     setup('80', products);
 
@@ -103,7 +103,8 @@
       const cats = await SG.categories();
       catGrid.innerHTML = cats.map(c => {
         const own = ranked.filter(p => p.category_id === c.id);
-        const img = own.length ? SG.images(own[0])[0] : c.image_url;
+        // A photo uploaded for the category in the admin panel wins, otherwise the first product's photo
+        const img = /\.supabase\.co\//.test(c.image_url || '') ? c.image_url : SG.images(own[0] || { image: c.image_url })[0];
         return `<a class="cat" href="shop.html?category=${encodeURIComponent(c.slug)}"><span class="ph">${SG.img(img, { sizes: '(min-width:960px) 280px, 46vw' })}</span><span class="cat-n"><b>${esc(c.name)}</b>${icon('arrow')}</span><small>${own.length} ${own.length === 1 ? 'product' : 'products'}</small></a>`;
       }).join('');
     } catch (e) { catGrid.closest('section').hidden = true; }

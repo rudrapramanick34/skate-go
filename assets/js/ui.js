@@ -20,7 +20,12 @@
   SG.list = list;
   SG.stock = p => Math.max(0, (p.stock_quantity || 0) - (p.reserved_stock || 0));
   SG.isLow = p => SG.stock(p) > 0 && SG.stock(p) <= (p.low_stock_threshold || 5);
-  SG.images = p => { const a = list(p.images); return [...new Set(a.length ? a : list([p.image]))]; };
+  // Products saved without a photo show a neutral picture instead of a broken one
+  const NO_PHOTO = '/assets/images/placeholder-gear.jpg';
+  SG.images = p => {
+    const a = list(p.images).map(s => (s.endsWith('placeholder-gear.jpg') ? NO_PHOTO : s));
+    return a.length ? [...new Set(a)] : [p.image || NO_PHOTO];
+  };
   SG.link = p => `${SG.base}product.html?slug=${encodeURIComponent(p.slug || '')}&id=${encodeURIComponent(p.id)}`;
   SG.off = p => (p.original_price > p.price ? Math.round((p.original_price - p.price) / p.original_price * 100) : 0);
 
@@ -37,12 +42,16 @@
   };
   SG.weight = g => (g >= 1000 ? `${+(g / 1000).toFixed(2)} kg` : `${g} g`);
 
-  /* ---------- Data (kept for one minute so moving between pages is instant) ---------- */
-  const TTL = 60000;
-  async function cached(key, load) {
+  /* ---------- Data (kept for 20 seconds so moving between pages is instant) ---------- */
+  const TTL = 20000;
+  // Pull to refresh or the reload button always asks the database again
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    try { ['sg_products', 'sg_categories'].forEach(k => sessionStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
+  }
+  async function cached(key, load, fresh) {
     try {
       const hit = JSON.parse(sessionStorage.getItem(key));
-      if (hit && Date.now() - hit.t < TTL) return hit.d;
+      if (!fresh && hit && Date.now() - hit.t < TTL) return hit.d;
     } catch (e) { /* storage unavailable: just load */ }
     const res = await load();
     if (!res.success) throw new Error(res.error || 'Could not load products');
@@ -50,12 +59,38 @@
     return res.data;
   }
   const known = new Map();
-  SG.products = async () => {
-    const all = await cached('sg_products', () => window.dbService.getProducts({ limit: 100 }));
+  SG.products = async fresh => {
+    const all = await cached('sg_products', () => window.dbService.getProducts({ limit: 1000 }), fresh);
     all.forEach(p => known.set(p.id, p));
     return all;
   };
   SG.categories = () => cached('sg_categories', () => window.dbService.getCategories({ includeHidden: false }));
+  /* The cart lives on the customer's phone, so its prices can be days old.
+     This brings every line up to date with what the admin panel says now.
+     Returns a list of changes to tell the customer about (empty if none). */
+  SG.syncCart = async fresh => {
+    const store = window.cartStore;
+    if (!store?.items.length || !window.dbService) return [];
+    let all;
+    try { all = await SG.products(fresh); } catch (e) { return []; } // offline: leave the cart alone
+    const notes = [], before = JSON.stringify(store.items);
+    const gone = (v, options) => v && options.length && !options.includes(v);
+    store.items = store.items.filter(i => {
+      const p = all.find(x => x.id === i.id), name = SG.name(i);
+      if (!p || !SG.stock(p)) { notes.push(`${name} is sold out and was removed.`); return false; }
+      if (gone(i.selectedColor, list(p.colors)) || gone(i.selectedSize, list(p.sizes))) {
+        notes.push(`${name} in ${[i.selectedColor, i.selectedSize].filter(Boolean).join(', ')} is no longer available and was removed.`);
+        return false;
+      }
+      if (Number(p.price) !== i.price) notes.push(`${name} is now ${SG.money(p.price)}.`);
+      if (i.quantity > SG.stock(p)) notes.push(`Only ${SG.stock(p)} left of ${name}.`);
+      Object.assign(i, { title: p.title, slug: p.slug, price: Number(p.price), image: SG.images(p)[0], weight: SG.grams(p), stock_quantity: SG.stock(p), quantity: Math.min(i.quantity, SG.stock(p)) });
+      return true;
+    });
+    if (JSON.stringify(store.items) !== before) store.saveCart();
+    return notes;
+  };
+
   // In stock first, then featured, keeping the newest-first order inside each group
   SG.rank = a => [...a].sort((x, y) => (SG.stock(y) > 0) - (SG.stock(x) > 0) || !!y.is_featured - !!x.is_featured);
   SG.failHTML = `<div class="empty" style="grid-column:1/-1">${SG.icon('info')}<h3>Products could not load</h3><p>Check your connection and try again.</p><button class="btn btn-line" onclick="location.reload()">Try again</button></div>`;
@@ -193,7 +228,7 @@
     const t = $('#toast');
     if (!t) return;
     t.textContent = msg; t.classList.add('on');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), Math.max(2600, msg.length * 70));
   };
   function toggleTheme() {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

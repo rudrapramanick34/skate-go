@@ -6,6 +6,8 @@
 let products = [];
 let categories = [];
 let currentImages = [];
+let removedImages = []; // deleted from storage only after the product is saved
+let uploading = false;
 let deleteTargetId = null;
 
 // Pagination state
@@ -290,7 +292,8 @@ function slugify(text) {
     .toString()
     .toLowerCase()
     .trim()
-    .replace(/[\s\W-]+/g, '-');
+    .replace(/[\s\W-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 function bindDiscountCalculator() {
@@ -337,8 +340,20 @@ function bindImageManagementEvents() {
     const progressText = document.getElementById('upload-progress-text');
     if (progressText) progressText.style.display = 'block';
 
+    const saveBtn = document.getElementById('save-product-btn');
+    uploading = true;
+    saveBtn.disabled = true;
+    hideModalAlert();
+
     for (const file of files) {
       if (currentImages.length >= 7) break;
+      // iPhone HEIC and other files browsers cannot show would look broken on the store
+      try {
+        (await createImageBitmap(file)).close();
+      } catch (err) {
+        showModalAlert(`"${file.name}" cannot be shown in browsers. Please use a JPG, PNG or WebP photo.`);
+        continue;
+      }
       const result = await window.dbService.uploadProductImage(file);
       if (result.success && result.url) {
         currentImages.push(result.url);
@@ -347,6 +362,8 @@ function bindImageManagementEvents() {
       }
     }
 
+    uploading = false;
+    saveBtn.disabled = false;
     if (progressText) progressText.style.display = 'none';
     fileInput.value = '';
     renderImageGallery();
@@ -355,6 +372,10 @@ function bindImageManagementEvents() {
   addUrlBtn?.addEventListener('click', () => {
     const url = (urlInput.value || '').trim();
     if (!url) return;
+    if (!/^https:\/\/\S+$/i.test(url)) {
+      showModalAlert('Image link must start with https://');
+      return;
+    }
 
     if (currentImages.length >= 7) {
       showModalAlert('Maximum limit of 7 images reached.');
@@ -417,9 +438,7 @@ window.removeGalleryImage = function(idx) {
   const removedUrl = currentImages[idx];
   currentImages.splice(idx, 1);
   renderImageGallery();
-  if (removedUrl) {
-    window.dbService.deleteStorageImage(removedUrl);
-  }
+  if (removedUrl) removedImages.push(removedUrl);
 };
 
 /* ========================================================================
@@ -463,6 +482,7 @@ function resetForm() {
   document.getElementById('prod-featured').checked = false;
   document.getElementById('discount-calc-badge').style.display = 'none';
   currentImages = [];
+  removedImages = [];
   renderImageGallery();
   hideModalAlert();
 }
@@ -481,12 +501,15 @@ function hideModalAlert() {
 }
 
 async function saveProduct() {
+  if (uploading) return;
   hideModalAlert();
 
   const id = document.getElementById('prod-id').value;
   const title = document.getElementById('prod-title').value.trim();
   const rawSlug = document.getElementById('prod-slug').value.trim();
-  const slug = slugify(rawSlug || title);
+  // An unchanged slug is kept exactly as it is, so links already shared keep working
+  const savedSlug = id ? products.find(prod => prod.id === id)?.slug : null;
+  const slug = savedSlug && rawSlug === savedSlug ? savedSlug : (slugify(rawSlug) || slugify(title) || `gear-${Date.now()}`);
   const categoryId = document.getElementById('prod-category').value;
   const brand = document.getElementById('prod-brand').value.trim();
   const price = parseFloat(document.getElementById('prod-price').value);
@@ -534,10 +557,6 @@ async function saveProduct() {
   const sizes = sizesRaw ? sizesRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
   const colors = colorsRaw ? colorsRaw.split(',').map(c => c.trim()).filter(Boolean) : [];
 
-  const finalImages = currentImages.length > 0
-    ? currentImages
-    : ['assets/images/placeholder-gear.jpg'];
-
   const payload = {
     title,
     slug,
@@ -555,7 +574,7 @@ async function saveProduct() {
     description: description || title,
     seo_title: seoTitle || null,
     seo_description: seoDesc || null,
-    images: finalImages
+    images: currentImages
   };
 
   const saveBtn = document.getElementById('save-product-btn');
@@ -574,6 +593,8 @@ async function saveProduct() {
 
   if (result.success) {
     closeModal();
+    await window.dbService.deleteUnusedImages(removedImages);
+    removedImages = [];
     // Live Refresh without full page reload
     await loadProducts();
   } else {
@@ -662,6 +683,8 @@ window.toggleVisibility = async function(id) {
   if (result.success) {
     p.is_active = newStatus;
     renderProductsTable();
+  } else {
+    alert(`Could not change visibility: ${result.error}`);
   }
 };
 
@@ -674,6 +697,8 @@ window.toggleFeatured = async function(id) {
   if (result.success) {
     p.is_featured = newFeatured;
     renderProductsTable();
+  } else {
+    alert(`Could not change featured: ${result.error}`);
   }
 };
 
@@ -712,9 +737,7 @@ function bindDeleteConfirmationModal() {
 
     if (result.success) {
       if (p && Array.isArray(p.images)) {
-        for (const imgUrl of p.images) {
-          await window.dbService.deleteStorageImage(imgUrl);
-        }
+        await window.dbService.deleteUnusedImages(p.images);
       }
       closeDeleteModal();
       // Live Refresh product list

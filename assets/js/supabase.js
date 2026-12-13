@@ -323,6 +323,31 @@ class SupabaseDataService {
     }
   }
 
+  /**
+   * Bulk stock change used by the admin inventory tab.
+   * mode: 'set' | 'add' | 'subtract'. Stock never goes below zero.
+   */
+  async bulkUpdateStock(productIds, mode, amount) {
+    try {
+      const client = await this.getClient();
+      const { data, error } = await client.from('products').select('id, stock_quantity').in('id', productIds);
+      if (error) throw error;
+
+      let count = 0;
+      for (const p of data || []) {
+        const now = p.stock_quantity || 0;
+        const next = mode === 'add' ? now + amount : mode === 'subtract' ? now - amount : amount;
+        const res = await this.updateProductStock(p.id, Math.max(0, next));
+        if (!res.success) throw new Error(`${count} of ${productIds.length} updated, then: ${res.error}`);
+        count++;
+      }
+      return { success: true, count };
+    } catch (err) {
+      console.error('[Skate Go DataService] Error in bulk stock update:', err.message);
+      return { success: false, error: err.message };
+    }
+  }
+
   async toggleProductActive(id, isActive) {
     try {
       const client = await this.getClient();
@@ -522,6 +547,24 @@ class SupabaseDataService {
     }
   }
 
+  /**
+   * Deletes photos from storage, but only the ones no product uses any more.
+   * Copied products share the same photo files, so a blind delete would break the other product.
+   */
+  async deleteUnusedImages(imageUrls) {
+    const urls = [...new Set((imageUrls || []).filter(u => typeof u === 'string' && u.includes('/product-images/')))];
+    if (!urls.length) return;
+    try {
+      const client = await this.getClient();
+      const { data, error } = await client.from('products').select('images');
+      if (error) throw error;
+      const used = new Set((data || []).flatMap(p => (Array.isArray(p.images) ? p.images : [])));
+      for (const url of urls) if (!used.has(url)) await this.deleteStorageImage(url);
+    } catch (err) {
+      console.error('[Skate Go DataService] Unused photos were kept:', err.message);
+    }
+  }
+
   async uploadStoreAsset(file, fileName) {
     try {
       const client = await this.getClient();
@@ -612,20 +655,20 @@ class SupabaseDataService {
         data: {
           store_name: 'Skate Go',
           store_description: 'Premium Inline Skating Accessories & Speed Equipment in India.',
-          whatsapp_number: '917063062326',
-          support_phone: '+91 7063062326',
+          whatsapp_number: '917477804133',
+          support_phone: '+91 7477804133',
           support_email: 'support@skatelab.in',
           business_address: 'Plot 42, Speed Avenue, Urban Sports Hub, New Delhi, India 110001',
           min_advance_pct: 60,
-          flat_shipping_charge: 99,
-          free_shipping_amount: 2999,
+          flat_shipping_charge: 60,
+          free_shipping_amount: 1000,
           estimated_delivery_days: '3 - 5 Business Days',
           default_courier: 'BlueDart / Delhivery',
           upi_id: 'skatelab@upi',
           upi_qr_image: 'https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?auto=format&fit=crop&w=400&q=80',
           enable_cod: true,
           announcement_bar_enabled: true,
-          announcement_bar_text: 'FREE SHIPPING IN INDIA ON ORDERS ABOVE ₹2,999',
+          announcement_bar_text: 'FREE SHIPPING IN INDIA ON ORDERS ABOVE ₹1,000',
           hero_banner_title: 'HIGH PERFORMANCE INLINE GEAR',
           hero_banner_subtitle: 'Engineered for speed, durability, and maximum agility.',
           hero_banner_cta_text: 'SHOP CATALOG',
@@ -685,7 +728,7 @@ class SupabaseDataService {
         whatsappConfigured: !!(s.whatsapp_number && s.whatsapp_number.length > 5),
         upiConfigured: !!(s.upi_id && s.upi_id.includes('@')),
         storeLogoAvailable: !!(s.store_logo && s.store_logo.startsWith('http')),
-        heroBannerAvailable: !!(s.hero_banner_image && s.hero_banner_image.startsWith('http')),
+        heroBannerAvailable: !!(s.hero_image_url && s.hero_image_url.startsWith('http')),
         policiesAvailable: !!(s.privacy_policy && s.refund_policy && s.terms_conditions)
       };
 

@@ -79,7 +79,7 @@ Touch targets must be at least 44x44px.
 Shipping & Delivery
 Logistics Provider: Shiprocket Integration Blueprint (Manual/Automated dispatch setup).
 Coverage: India Only.
-Free Shipping Threshold: Free delivery on orders above ₹500. Charges apply below ₹500.
+Free Shipping Threshold: Free delivery on orders above ₹1,000. Charges apply below ₹1,000.
 Delivery Timeline: 7 – 10 Business Days.
 Payment & Order Flow (WhatsApp Manual UPI Flow)
 No Automated Payment Gateways: No Razorpay, Stripe, Cashfree, or PhonePe SDKs.
@@ -170,7 +170,7 @@ Mobile-first PDP (product.html) with gallery viewer, variant selectors (Size/Col
 Module 05: Cart System & Local Storage Manager
 Client-side persistent cart engine (cart-store.js).
 Dynamic slide-over/modal cart overlay & standalone Cart page (cart.html).
-Quantity controls, weight/price subtotal calculators, and free shipping progress bar (₹500 threshold tracker).
+Quantity controls, weight/price subtotal calculators, and free shipping progress bar (₹1,000 threshold tracker).
 
 Module 06: Mobile-First Checkout & WhatsApp Routing
 Mobile-optimized Checkout Form (checkout.html) capturing Name, Phone, Address, City, State, PIN, Landmark (No Email).

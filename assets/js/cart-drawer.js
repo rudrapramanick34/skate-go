@@ -63,4 +63,6 @@
     if (e.persisted) { window.cartStore.items = window.cartStore.loadCart(); window.cartStore.dispatchUpdate(); }
   });
   render();
+  // The checkout page does its own, always fresh, check
+  if (SG.page !== 'checkout') SG.syncCart(SG.page === 'cart').then(n => { if (n.length) SG.toast(n.join(' ')); });
 })();

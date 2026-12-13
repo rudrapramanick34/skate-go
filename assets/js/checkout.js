@@ -9,7 +9,22 @@ document.addEventListener('DOMContentLoaded', () => {
   verifyCartNotEmpty();
   renderCheckoutSummary();
   bindCheckoutForm();
+  refreshCart();
 });
+
+// Prices and stock come from the admin panel, so check them again before taking an order.
+// Returns true if something changed that the customer should look at first.
+async function refreshCart() {
+  const notes = await SG.syncCart(true);
+  if (!notes.length) return false;
+  verifyCartNotEmpty();
+  renderCheckoutSummary();
+  if (window.cartStore.getItemCount() === 0) { SG.toast(notes.join(' ')); return true; }
+  const box = document.getElementById('checkout-alert');
+  box.textContent = `${notes.join(' ')} Please check the new total.`;
+  box.hidden = false;
+  return true;
+}
 
 function verifyCartNotEmpty() {
   const count = window.cartStore ? window.cartStore.getItemCount() : 0;
@@ -72,6 +87,13 @@ function bindCheckoutForm() {
     const alertBox = document.getElementById('checkout-alert');
     alertBox.hidden = true;
     submitBtn.textContent = 'Saving your order...';
+
+    if (await refreshCart()) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = submitLabel;
+      alertBox.scrollIntoView({ block: 'center' });
+      return;
+    }
 
     const rawPhone = document.getElementById('customer_phone').value.trim();
     const formattedPhone = rawPhone.startsWith('+91') ? rawPhone : `+91${rawPhone}`;

@@ -345,34 +345,32 @@ window.closeOrderModal = function() {
   document.getElementById('order-modal-overlay').classList.remove('active');
 };
 
+// Saves one change to an order. Shows the reason and reloads the real values if the database refuses.
+async function saveOrder(id, changes) {
+  const client = await window.dbService.getClient();
+  const { data, error } = await client.from('orders').update(changes).eq('id', id).select('id');
+  if (!error && data && data.length) return true;
+  alert(`Not saved: ${error ? error.message : 'please sign in again'}`);
+  await loadOrders(true);
+  return false;
+}
+
 window.saveOrderNotes = async function(id) {
   const notes = document.getElementById('modal-order-notes')?.value || '';
-  if (window.dbService && typeof window.dbService.updateOrderNotes === 'function') {
-    await window.dbService.updateOrderNotes(id, notes);
-  } else if (window.supabaseClient) {
-    await window.supabaseClient.from('orders').update({ notes }).eq('id', id);
-  }
+  if (!await saveOrder(id, { notes })) return;
   alert('Notes saved successfully.');
   await loadOrders(true);
 };
 
 // Update Order Status
 window.updateOrderStatus = async function(id, newStatus) {
-  if (window.dbService && typeof window.dbService.updateOrderStatus === 'function') {
-    await window.dbService.updateOrderStatus(id, newStatus);
-  } else if (window.supabaseClient) {
-    await window.supabaseClient.from('orders').update({ order_status: newStatus }).eq('id', id);
-  }
+  if (!await saveOrder(id, { order_status: newStatus })) return;
   await loadOrders(true);
 };
 
 // Update Payment Status
 window.updatePaymentStatus = async function(id, newPaymentStatus) {
-  if (window.dbService && typeof window.dbService.updatePaymentStatus === 'function') {
-    await window.dbService.updatePaymentStatus(id, newPaymentStatus);
-  } else if (window.supabaseClient) {
-    await window.supabaseClient.from('orders').update({ payment_status: newPaymentStatus }).eq('id', id);
-  }
+  if (!await saveOrder(id, { payment_status: newPaymentStatus })) return;
   await loadOrders(true);
 };
 
@@ -380,11 +378,9 @@ window.updatePaymentStatus = async function(id, newPaymentStatus) {
 window.deleteOrder = async function(id) {
   if (!confirm('Are you sure you want to permanently delete this order record?')) return;
 
-  if (window.dbService && typeof window.dbService.deleteOrder === 'function') {
-    await window.dbService.deleteOrder(id);
-  } else if (window.supabaseClient) {
-    await window.supabaseClient.from('orders').delete().eq('id', id);
-  }
+  const client = await window.dbService.getClient();
+  const { error } = await client.from('orders').delete().eq('id', id);
+  if (error) alert(`Order was not deleted: ${error.message}`);
   await loadOrders();
 };
 

@@ -5,7 +5,7 @@
  */
 
 const STORAGE_KEY = 'skate_go_cart';
-const FREE_SHIPPING_THRESHOLD = 500; // INR
+const FREE_SHIPPING_THRESHOLD = 1000; // INR
 const STANDARD_SHIPPING_FEE = 60;   // INR
 
 class CartStore {
@@ -146,7 +146,7 @@ class CartStore {
   }
 
   /**
-   * Get Shipping Fee based on ₹500 Threshold Policy
+   * Get Shipping Fee based on ₹1,000 Threshold Policy
    */
   getShippingFee() {
     const subtotal = this.getSubtotal();

@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS public.orders (
     payment_method TEXT NOT NULL DEFAULT 'UPI',
     payment_status TEXT NOT NULL DEFAULT 'Pending' CHECK (payment_status IN ('Pending', 'Paid', 'Refunded', 'Failed')),
     order_status TEXT NOT NULL DEFAULT 'New' CHECK (order_status IN ('New', 'Confirmed', 'Packed', 'Shipped', 'Delivered', 'Cancelled', 'Returned')),
-    whatsapp_number TEXT DEFAULT '917063062326',
+    whatsapp_number TEXT DEFAULT '917477804133',
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
@@ -118,11 +118,11 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
     id INT PRIMARY KEY DEFAULT 1,
     store_name TEXT DEFAULT 'Skate Go',
     store_description TEXT DEFAULT 'Premium Inline Skating Accessories & Speed Equipment in India.',
-    whatsapp_number TEXT DEFAULT '917063062326',
-    support_phone TEXT DEFAULT '+91 7063062326',
+    whatsapp_number TEXT DEFAULT '917477804133',
+    support_phone TEXT DEFAULT '+91 7477804133',
     support_email TEXT DEFAULT 'support@skatelab.in',
     business_address TEXT DEFAULT 'Plot 42, Speed Avenue, Urban Sports Hub, New Delhi, India 110001',
-    free_shipping_amount NUMERIC(10, 2) DEFAULT 2999.00 CHECK (free_shipping_amount >= 0),
+    free_shipping_amount NUMERIC(10, 2) DEFAULT 1000.00 CHECK (free_shipping_amount >= 0),
     min_advance_pct NUMERIC(5, 2) DEFAULT 25.00 CHECK (min_advance_pct >= 0 AND min_advance_pct <= 100),
     estimated_delivery_days TEXT DEFAULT '3 - 5 Business Days',
     upi_id TEXT DEFAULT 'skatelab@upi',
