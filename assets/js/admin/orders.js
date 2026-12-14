@@ -54,7 +54,7 @@ async function loadOrders(silent = false) {
     }
   }
 
-  allOrders = ordersData;
+  allOrders = window.skSafe(ordersData);
   updateMetrics();
   applyFiltersAndRender();
 }

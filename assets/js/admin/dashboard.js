@@ -51,10 +51,10 @@ async function loadAllDashboardData() {
       window.dbService.getStoreSettings()
     ]);
 
-    globalOrders = ordersRes.data || [];
+    globalOrders = window.skSafe(ordersRes.data || []);
     globalProducts = productsRes.data || [];
     globalCategories = categoriesRes.data || [];
-    globalAnalytics = analyticsRes.data || [];
+    globalAnalytics = window.skSafe(analyticsRes.data || []);
     globalSettings = settingsRes.data || {};
 
     renderBusinessAnalytics();
